@@ -1,1 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 61 36" fill="none"><path fill="#F7F6F2" d="M7.5 2h8.1L9.5 34H1.3L7.5 2Zm16.4 0H45l-1.28 6.9H25.9L24.88 14h12.5q5.93 0 4.84 5.9l-1.7 8.75Q39.46 34 33.46 34H12.5l1.34-7.04h18.68l1.03-5.76H21.32q-6.5 0-5.3-6l1.51-7.93Q18.5 2 23.9 2Z"/><path fill="#ff6327" d="M51.9 2H60L51 34h-8.1z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 70 40">
+  <title>Imad Salamah</title>
+  <path fill="#f7f6f2" d="M1 2h18v7h-5v22h5v7H1v-7h5V9H1zM31 2h25l-6 8H32.5a3 3 0 0 0-3 3 3 3 0 0 0 3 3H44c7.6 0 12 4.5 12 10.9S51.5 38 44 38H20l6-8h18a3 3 0 0 0 0-6H33c-7.6 0-12-4.5-12-10.9C21 7 25.2 2 31 2Z"/>
+  <rect x="60" y="29" width="9" height="9" rx="1.8" fill="#ff6228"/>
+</svg>

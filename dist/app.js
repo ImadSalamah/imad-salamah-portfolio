@@ -1,6 +1,6 @@
 import {initMotion} from './motion.js';
+import {initNavigation} from './navigation.js';
 const $=s=>document.querySelector(s);
-const all=s=>[...document.querySelectorAll(s)];
 const toggle=$('.nav-toggle');
 function menu(open) {
   $('#nav').classList.toggle('is-open',open);
@@ -17,20 +17,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape' && toggle.getAttribute('aria-expanded')==='true') {menu(false);toggle.focus();}
 });
 $('.mast').addEventListener('focusout',e=>{if(e.relatedTarget&&!$('.mast').contains(e.relatedTarget))menu(false)});
-all('[data-dialog]').forEach(button=>{
-  const dialog=document.getElementById(button.dataset.dialog);
-  button.setAttribute('aria-haspopup','dialog');
-  button.addEventListener('click',()=>{
-    dialog.showModal();dialog.scrollTop=0;
-    if(dialog.id==='viewer') dialog.dispatchEvent(new Event('show-viewer'));
-  });
-  dialog.querySelector('.close').addEventListener('click',()=>dialog.close());
-  dialog.addEventListener('click',e=>{
-    if(e.target!==dialog)return;
-    const b=dialog.getBoundingClientRect();
-    if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close();
-  });
-});
+initNavigation(()=>menu(false));
 const clock=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Hebron',hour:'numeric',minute:'2-digit'});
 function tick(){
   const now=new Date();$('#clock').dateTime=now.toISOString();

@@ -19,9 +19,15 @@ Open [localhost:8000](http://localhost:8000). The website runs without a build s
 - Adjust scroll motion and the keypad viewer in [dist/motion.js](dist/motion.js). The frame loader in [dist/frames.js](dist/frames.js) reads the files in [dist/motion](dist/motion).
 - See [the artwork guide](source/README.md) for the optional Blender rendering and frame packing steps. Font licences are in [dist/licences](dist/licences).
 
+## Profile and navigation
+
+Replace [the CV](dist/profile/Imad_Salamah_CV.pdf) and [portrait](dist/profile/imad-salamah.jpg) in place to update all uses on the site. Keep the same filenames and check the PDF contents before committing to the public repository.
+
+The orange 3D key and Ctrl+K (Command+K on Mac) open quick navigation. Press H for Home, P for projects, A for About, E for experience, S for skills, T for training and C for contact. The menu also works with arrow keys and Enter. Single-key shortcuts can be turned off there. See [dist/navigation.js](dist/navigation.js) for keyboard behavior, dialogs and project transitions.
+
 ## Check changes
 
-Test the three project links, open and close each case study, and try the keypad viewer. Check a narrow viewport and the reduced motion setting as well.
+Test both CV links and the main navigation. Check the three project links, open and close each case study, and try the keypad viewer. Check a narrow viewport and the reduced motion setting as well.
 
 ## Hosting
 

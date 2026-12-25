@@ -10,7 +10,16 @@ export function initMotion(){
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const small=matchMedia('(max-width: 760px)');
   const economical=Boolean(navigator.connection?.saveData);
-  const board=mountReel($('#model'),'console');
+  // Screen-space centre of the orange cap sampled every four rendered frames.
+  // Position against the frame that actually decoded, even during a fast scroll.
+  const key=$('.key-switch');
+  const centres=[[49.65,38.42],[49.73,39.14],[49.84,39.44],[49.96,39.34],[50.07,38.87],[50.15,38.02],[50.16,36.79],[50.05,35.18],[49.73,33.19],[49.1,30.84],[48.04,28.17],[46.39,25.27],[44,22.23],[40.72,19.22]];
+  const board=mountReel($('#model'),'console',index=>{
+    const first=Math.floor(index/4),a=centres[first],b=centres[first+1]||a;
+    const f=index/4-first;
+    key.style.left=(a[0]+f*(b[0]-a[0]))+'%';
+    key.style.top=(a[1]+f*(b[1]-a[1]))+'%';
+  });
   const entries=[...document.querySelectorAll('.project')].map((article,n)=>{
     const figure=article.querySelector('.stage');
     const key=article.dataset.reel;

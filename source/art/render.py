@@ -201,9 +201,24 @@ def render(name,size,samples,quality):
     sc.render.image_settings.quality=quality
     sc.render.filepath=str(output/(name+'.webp'))
     bpy.ops.render.render(write_still=True)
-if mode in ('trial','board','still'):
+if mode in ('trial','board','still','press'):
     pose=pad();studio(6.26)
-    if mode=='trial':
+    if mode=='press':
+        # Compress the raised code key to the neighbouring caps, then past them.
+        pose(0)
+        key=bpy.data.objects['code']
+        # Save only the centre 40% of the frame. The page layers this crop
+        # over the static pose while the orange key travels.
+        sc.render.use_border=True
+        sc.render.use_crop_to_border=True
+        sc.render.border_min_x=.3
+        sc.render.border_max_x=.7
+        sc.render.border_min_y=.4
+        sc.render.border_max_y=.8
+        for i,travel in enumerate((.151,.298),1):
+            key.location.z=.342+.213-travel
+            render('press%d'%i,1080,20,93)
+    elif mode=='trial':
         pose(float(args[1]) if len(args)>1 else 0);render('trial',840,16,94)
     elif mode=='still':
         pose(0);render('console',1500,40,96)
