@@ -1,0 +1,9 @@
+source/art/frames/
+source/art/developed/
+source/art/build/
+*.blend
+.DS_Store
+__pycache__/
+.openai/
+.env
+.env.*
