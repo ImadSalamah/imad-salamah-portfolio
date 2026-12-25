@@ -16,7 +16,7 @@ const decode = async blob => {
 };
 function reel(name) {
   if(sets.has(name))return sets.get(name);
-  const count=name==='console'?53:41, front=name==='console'?0:20;
+  const count=41,front=20;
   let bytes,table,loading;
   const cached=new Map(),pending=new Set(),listeners=new Set();
   async function warm() {
@@ -56,12 +56,10 @@ function reel(name) {
   return result;
 }
 export function warmReel(name){return reel(name).warm()}
-export function mountReel(root,name,post=()=>{}) {
+export function mountReel(root,name) {
   const group=reel(name), canvas=root.querySelector('.angle');
   const c=canvas.getContext('2d',{alpha:true});
   let current=group.front,wanted=group.front,direction=1;
-  root.dataset.frame=current;
-  post(current);
   const redraw=()=>{
     if(wanted===current||!c)return;
     let frame=wanted;
@@ -83,8 +81,6 @@ export function mountReel(root,name,post=()=>{}) {
     }
     root.classList.toggle('has-frame',!!img);
     current=frame;
-    root.dataset.frame=current;
-    post(current);
     if(img&&current===wanted){
       group.request(current+direction);
       group.request(current+2*direction);

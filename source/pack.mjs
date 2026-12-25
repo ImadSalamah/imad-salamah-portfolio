@@ -7,7 +7,9 @@ const root=process.argv[2]||join(home,'art/frames'),out=join(home,'../dist/motio
 const keys=process.argv.length>3?process.argv.slice(3):['console','clinic','retail','nursery'];
 mkdirSync(out,{recursive:true});
 for(const name of keys){
-  const [count,first]=name==='console'?[53,0]:[41,20];
+  copyFileSync(join(root,name+'.webp'),join(out,name+'.webp'));
+  if(name==='console')continue;
+  const count=41,first=20;
   const table=Buffer.alloc(4*(count+1));let offset=table.length;
   const body=Array.from({length:count},(_,index)=>{
     table.writeUInt32LE(offset,index*4);
@@ -17,7 +19,6 @@ for(const name of keys){
     offset+=bytes.length;return bytes;
   });
   table.writeUInt32LE(offset,count*4);
-  copyFileSync(join(root,name+'.webp'),join(out,name+'.webp'));
   writeFileSync(join(out,name+'.bin'),Buffer.concat([table,...body]));
   console.log(name,count+' views',offset);
 }

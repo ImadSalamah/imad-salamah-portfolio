@@ -23,7 +23,7 @@ Open [localhost:8000](http://localhost:8000). The website runs without a build s
 
 Replace [the CV](dist/profile/Imad_Salamah_CV.pdf) and [portrait](dist/profile/imad-salamah.jpg) in place to update all uses on the site. Keep the same filenames and check the PDF contents before committing to the public repository.
 
-The orange 3D key and Ctrl+K (Command+K on Mac) open quick navigation. Press H for Home, P for projects, A for About, E for experience, S for skills, T for training and C for contact. The menu also works with arrow keys and Enter. Single-key shortcuts can be turned off there. See [dist/navigation.js](dist/navigation.js) for keyboard behavior, dialogs and project transitions.
+The opening keypad stays still while the page scrolls. Use the expand button to zoom manually. The profile portrait appears only in About. The header links and mobile menu lead to the main sections. See [dist/navigation.js](dist/navigation.js) for the dialogs and project transitions.
 
 ## Check changes
 

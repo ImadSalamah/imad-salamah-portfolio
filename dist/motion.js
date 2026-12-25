@@ -6,20 +6,10 @@ export const angleFor=t=>Math.round(20+20*clamp(t,-1,1));
 export const projectAt=(t,n)=>clamp(Math.round(t),0,n-1);
 
 export function initMotion(){
-  const work=$('#work'), panels=$('.panels'), hero=$('.opening');
+  const work=$('#work'), panels=$('.panels');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const small=matchMedia('(max-width: 760px)');
   const economical=Boolean(navigator.connection?.saveData);
-  // Screen-space centre of the orange cap sampled every four rendered frames.
-  // Position against the frame that actually decoded, even during a fast scroll.
-  const key=$('.key-switch');
-  const centres=[[49.65,38.42],[49.73,39.14],[49.84,39.44],[49.96,39.34],[50.07,38.87],[50.15,38.02],[50.16,36.79],[50.05,35.18],[49.73,33.19],[49.1,30.84],[48.04,28.17],[46.39,25.27],[44,22.23],[40.72,19.22]];
-  const board=mountReel($('#model'),'console',index=>{
-    const first=Math.floor(index/4),a=centres[first],b=centres[first+1]||a;
-    const f=index/4-first;
-    key.style.left=(a[0]+f*(b[0]-a[0]))+'%';
-    key.style.top=(a[1]+f*(b[1]-a[1]))+'%';
-  });
   const entries=[...document.querySelectorAll('.project')].map((article,n)=>{
     const figure=article.querySelector('.stage');
     const key=article.dataset.reel;
@@ -117,12 +107,7 @@ export function initMotion(){
   }
   function paint(){
     frame=0;
-    const rect=work.getBoundingClientRect(), top=hero.getBoundingClientRect();
-    if(!reduced.matches&&!economical&&top.bottom>0&&top.top<innerHeight){
-      // User input moves the camera, and the individual caps lift from their stems.
-      const travel=clamp(-top.top/Math.max(310,top.height*.61));
-      board(Math.round(52*travel));
-    } else if(reduced.matches||economical)board(0);
+    const rect=work.getBoundingClientRect();
     if(rect.top<=innerHeight+160&&rect.bottom>=-100){
       if(pinned){
         if(!economical&&rect.top<=innerHeight*.62)warmReel('clinic');
@@ -174,48 +159,22 @@ export function initMotion(){
       requestPaint();
     }
   });
-  if(!reduced.matches&&!economical) {
-    const warm=()=>{if(scrollY<hero.offsetHeight)warmReel('console')};
-    if(document.readyState==='complete')warm();
-    else addEventListener('load',warm,{once:true});
-  }
-  initViewer(reduced);
+  initViewer();
 }
 
-function initViewer(reduced){
-  const dialog=$('#viewer'),slider=$('#scrub'),spin=$('#spin'),btn=$('#playback');
+function initViewer(){
+  const image=$('#keypad-image'),level=$('#zoom-level');
   const minus=$('#zoom-out'),plus=$('#zoom-in');
-  const show=mountReel(spin,'console');
-  let active=false,time=0,last=0,id,zoom=1;
-  const set=(n)=>{slider.value=String(Math.round(n));show(+slider.value)};
-  function animate(now){
-    if(!active||!dialog.open)return;
-    if(last)time+=Math.min(now-last,50)/1000;
-    last=now;set(26-26*Math.cos(time*1.13));
-    id=requestAnimationFrame(animate);
+  let zoom=100;
+  function magnify(value){
+    zoom=clamp(value,60,180);
+    image.style.transform='scale('+(zoom/100)+')';
+    level.value=zoom+'%';
+    minus.disabled=zoom===60;
+    plus.disabled=zoom===180;
   }
-  function play(flag) {
-    active=flag;cancelAnimationFrame(id);last=0;
-    btn.querySelector('span').textContent=flag?'Pause':'Play';
-    btn.querySelector('use').setAttribute('href',flag?'#pause':'#play');
-    if(flag)id=requestAnimationFrame(animate);
-  }
-  function magnify(value) {
-    zoom=clamp(value,.6,1.8);
-    spin.style.transform='scale('+zoom+')';
-    minus.disabled=zoom<=.601;plus.disabled=zoom>=1.799;
-  }
-  function reset(){
-    play(false);time=0;set(0);magnify(1);
-  }
-  slider.addEventListener('input',()=>{
-    play(false);time=Math.acos(1-(+slider.value)/26)/1.13;show(+slider.value);
-  });
-  btn.addEventListener('click',()=>play(!active));
-  plus.addEventListener('click',()=>magnify(zoom+.2));
-  minus.addEventListener('click',()=>magnify(zoom-.2));
-  $('#reset').addEventListener('click',reset);
-  dialog.addEventListener('show-viewer',()=>{reset();warmReel('console');play(!reduced.matches);});
-  dialog.addEventListener('close',()=>play(false));
-  reduced.addEventListener('change',()=>{if(reduced.matches)play(false);});
+  minus.addEventListener('click',()=>magnify(zoom-20));
+  plus.addEventListener('click',()=>magnify(zoom+20));
+  $('#reset').addEventListener('click',()=>magnify(100));
+  $('#viewer').addEventListener('close',()=>magnify(100));
 }
