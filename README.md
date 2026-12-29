@@ -1,34 +1,39 @@
 # Imad Salamah · Portfolio
 
-A personal software engineering and QA portfolio. Scrolling through the project gallery rotates a set of mechanical keys, one for each project. The site includes the university dental clinic system, retail reporting at The Giving Movement and Yasmeen Al-Sham Nursery.
+I test applications and APIs and build software for people who use it every day. This portfolio covers the dental clinic at Arab American University, retail reporting for The Giving Movement and the Arabic storefront for Yasmeen Al-Sham Nursery.
 
-## Run locally
+## Preview the portfolio
 
-From the repository root, start a local HTTP server with Python 3.
+Serve the checked-in [dist](dist) directory from the repository root.
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
 
-Open [localhost:8000](http://localhost:8000). The website runs without a build step or API keys. All fonts, stills and animations are included.
+Open [localhost:8000](http://localhost:8000). The static preview needs no API keys. The contact form opens a draft in the visitor’s email app. Visit counting, inbox storage and the private dashboard run on the server deployment.
 
-## Make changes
+## Edit the site
 
-- Edit the text, project summaries and links in [dist/index.html](dist/index.html).
-- Update the responsive layout in [dist/style.css](dist/style.css) and interactions in [dist/app.js](dist/app.js).
-- Adjust scroll motion and the keypad viewer in [dist/motion.js](dist/motion.js). The frame loader in [dist/frames.js](dist/frames.js) reads the files in [dist/motion](dist/motion).
-- See [the artwork guide](source/README.md) for the optional Blender rendering and frame packing steps. Font licences are in [dist/licences](dist/licences).
+Edit [app/portfolio.html](app/portfolio.html) and run `npm run static` to regenerate [dist/index.html](dist/index.html). The template also drives the hosted page. Update the CSS, JavaScript, local fonts, CV and artwork under [dist](dist).
 
-## Profile and navigation
+- The opening keypad stays still. Scrolling rotates the individual project keys. Reduced motion switches to a list.
+- Each of the three project summaries has a direct link. A skill key shows an example of how I used that tool.
+- The profile, experience timeline, university degree and course certificates follow the project gallery. The public export offers the degree by email.
+- The theme switch stores a color preference in the browser.
 
-Replace [the CV](dist/profile/Imad_Salamah_CV.pdf) and [portrait](dist/profile/imad-salamah.jpg) in place to update all uses on the site. Keep the same filenames and check the PDF contents before committing to the public repository.
+## Private dashboard
 
-The opening keypad stays still while the page scrolls. Use the expand button to zoom manually. The profile portrait appears only in About. The header links and mobile menu lead to the main sections. See [dist/navigation.js](dist/navigation.js) for the dialogs and project transitions.
+The [dashboard](app/dashboard) displays page views, project opens, CV download clicks and messages. The date filters cover 7, 30 or 90 days and all time. The inbox lists messages newest first and opens a draft when the owner chooses to reply. The site counts events, including repeat views, and stores UTC daily totals. It does not assign visitor identifiers.
 
-## Check changes
+The server checks the signed-in owner before querying the database. The private route, site configuration and inbox records are excluded from the application export. A static host cannot serve the dashboard.
 
-Test both CV links and the main navigation. Check the three project links, open and close each case study, and try the keypad viewer. Check a narrow viewport and the reduced motion setting as well.
+## Test and prepare the server
 
-## Hosting
+Use Node 24. The test suite uses synthetic data in an in-memory SQLite database.
 
-The static site root is `dist/`. Keep this directory under version control. Publishing the hosted site is a separate step from updating this repository.
+```sh
+npm install
+npm test
+```
+
+See [server setup and artwork](source/README.md) for the Sites deployment and the optional Blender pipeline. Pushing changes to this repository is independent of publishing the live site.

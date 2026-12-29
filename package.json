@@ -1,0 +1,12 @@
+{
+  "name": "imad-salamah-portfolio",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "test": "node --import tsx source/test-dashboard.mjs",
+    "static": "node source/prepare.mjs",
+    "site": "node source/prepare.mjs --site"
+  },
+  "devDependencies": { "tsx": "4.22.1" }
+}

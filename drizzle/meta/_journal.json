@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1798234327902,
+      "tag": "0000_redundant_maestro",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1798553313537,
+      "tag": "0001_portfolio_activity",
+      "breakpoints": true
+    }
+  ]
+}

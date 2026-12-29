@@ -1,12 +1,32 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-static="true">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="Imad Salamah">
-  <meta name="theme-color" content="#101010">
-  <title>Imad Salamah — Computer Systems Engineer</title>
-  <meta name="description" content="Imad Salamah’s portfolio of software engineering and QA projects, including a dental clinic system, retail reporting and Yasmeen Al-Sham Nursery.">
+  <meta name="theme-color" content="#101011">
+  <script>
+    try {
+      if (localStorage.getItem('imad-theme') === 'light') {
+        document.documentElement.dataset.theme = 'light';
+        document.querySelector('meta[name="theme-color"]').content = '#f7f6f2';
+      }
+    } catch {}
+  </script>
+  <title>Imad Salamah — Software Engineering &amp; QA</title>
+  <meta name="description" content="I’m Imad, a computer systems engineer in Jenin, Palestine. Explore my work in software testing, dental clinic software and retail reporting.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Imad Salamah — Software Engineering &amp; QA">
+  <meta property="og:description" content="From the dental clinic at my university to retail reporting at The Giving Movement, here’s the software I’ve built and tested.">
+  <meta property="og:image" content="./profile/imad-salamah-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Imad Salamah, software engineering and QA. A mechanical keypad with an orange code key.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="./profile/imad-salamah-preview.jpg">
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Imad Salamah","jobTitle":"Computer Systems Engineer","alumniOf":{"@type":"CollegeOrUniversity","name":"Arab American University"},"sameAs":["https://github.com/ImadSalamah","https://www.linkedin.com/in/imad-salamah/"],"knowsAbout":["Software testing","Test automation","Web development","Retail reporting"]}}
+  </script>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="motion/console.webp" as="image" fetchpriority="high">
@@ -21,40 +41,48 @@
   <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></symbol>
   <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.64 22.42c.58.1.79-.25.79-.55l-.02-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.75 2.7 1.25 3.35.95.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.29 1.18-3.1-.12-.28-.51-1.46.12-3.05 0 0 .96-.31 3.16 1.18a10.98 10.98 0 0 1 5.76 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.59.24 2.77.12 3.05a4.46 4.46 0 0 1 1.18 3.1c0 4.42-2.69 5.4-5.25 5.68.42.36.78 1.06.78 2.13l-.01 3.2c0 .3.21.66.79.55A11.5 11.5 0 0 0 12 .8Z"/></symbol>
   <symbol id="linkedin" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M3.2 1.8h17.6a1.5 1.5 0 0 1 1.5 1.5v17.5a1.5 1.5 0 0 1-1.5 1.5H3.2a1.5 1.5 0 0 1-1.5-1.5V3.3a1.5 1.5 0 0 1 1.5-1.5Zm1.6 7.6h3v9.7h-3Zm1.5-4.8a1.75 1.75 0 1 0 0 3.5 1.75 1.75 0 0 0 0-3.5Zm3.4 4.8h2.9v1.34h.04a3.18 3.18 0 0 1 2.85-1.57c3.04 0 3.6 2 3.6 4.6v5.33h-3v-4.72c0-1.13-.02-2.57-1.57-2.57-1.57 0-1.8 1.23-1.8 2.48v4.81H9.7Z"/></symbol>
-  <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
   <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
   <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12.5" height="13" rx="2.5"/><path d="M4 16V5a2 2 0 0 1 2-2h10"/></symbol>
   <symbol id="world" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.7"/><ellipse cx="12" cy="12" rx="4.4" ry="9.7"/><path d="M2 12h20M4.1 6.5h15.8M4.1 17.5h15.8"/></symbol>
   <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
   <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 6 6L20 6"/></symbol>
-  <symbol id="undo" viewBox="0 0 24 24"><path d="M4 10a8.3 8.3 0 1 1 .8 6M4 4v6h6"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20.65 14.17A9.2 9.2 0 0 1 9.83 3.35a9 9 0 1 0 10.82 10.82Z"/></symbol>
+  <symbol id="link" viewBox="0 0 24 24"><path d="m9.5 14.5 5-5m-2-3L15 4a4 4 0 0 1 5.65 5.65L18 12.3a4 4 0 0 1-4.9.6M11 11a4 4 0 0 0-5 .65L3.3 14.3A4 4 0 0 0 9 20l2.5-2.5"/></symbol>
+  <symbol id="award" viewBox="0 0 24 24"><circle cx="12" cy="8.7" r="6.45"/><path d="m8.3 14-1.15 7.6L12 19l4.85 2.6L15.7 14"/></symbol>
 </svg>
 
 <div class="opening">
   <header class="mast wrap">
-    <a class="brand" href="#top" aria-label="Imad Salamah, home"><img src="mark.svg" alt="" width="70" height="40"></a>
+    <a class="brand" href="#top" aria-label="Imad Salamah, home"><svg viewBox="0 0 70 40" aria-hidden="true"><path fill="currentColor" d="M1 2h18v7h-5v22h5v7H1v-7h5V9H1zM31 2h25l-6 8H32.5a3 3 0 0 0-3 3 3 3 0 0 0 3 3H44c7.6 0 12 4.5 12 10.9S51.5 38 44 38H20l6-8h18a3 3 0 0 0 0-6H33c-7.6 0-12-4.5-12-10.9C21 7 25.2 2 31 2Z"/>
+  <rect x="60" y="29" width="9" height="9" rx="1.8" fill="#ff6228"/>
+</svg></a>
     <nav id="nav" aria-label="Main navigation">
-      <a href="#work">Work</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#training">Training</a>
+      <a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#training">Training</a>
     </nav>
-    <a class="btn talk" href="#contact">Let’s talk <svg aria-hidden="true"><use href="#mail"/></svg></a>
+    <div class="mast-actions">
+      <button class="icon-btn theme-switch" type="button" title="Switch to light mode" aria-label="Switch to light mode">
+        <svg aria-hidden="true"><use href="#sun" class="sun"/><use href="#moon" class="moon"/></svg>
+      </button>
+      <a class="btn talk" href="#contact">Let’s talk <svg aria-hidden="true"><use href="#mail"/></svg></a>
+    </div>
     <button type="button" class="nav-toggle icon-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
   </header>
   <div class="hero wrap" id="main" role="region" aria-labelledby="name">
     <div class="intro">
       <p class="eyebrow"><i></i>Computer Systems Engineer</p>
       <h1 id="name">Imad<br>Salamah<span>.</span></h1>
-      <p class="lead">I build software and write automated tests for web apps and APIs.</p>
+      <p class="lead">I test web apps and APIs. I also built the system my university’s dental clinic uses to track patient care.</p>
       <div class="actions">
         <a href="#work" class="btn primary"><svg aria-hidden="true"><use href="#grid"/></svg>View projects</a>
         <a class="btn download" href="profile/Imad_Salamah_CV.pdf" download="Imad_Salamah_CV.pdf"><svg aria-hidden="true"><use href="#document"/></svg>Download CV</a>
       </div>
     </div>
     <figure class="console">
-      <div class="coordinates" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="coordinates" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       <div class="stage" id="model">
         <img src="motion/console.webp" width="1500" height="1500" draggable="false" alt="A custom mechanical keypad with a bright orange code key and Imad Salamah engraved on the case" fetchpriority="high">
       </div>
-      <button type="button" class="enlarge icon-btn" data-dialog="viewer" aria-label="Enlarge keypad image" title="Enlarge keypad image"><svg aria-hidden="true"><use href="#expand"/></svg></button>
     </figure>
   </div>
   <div class="end-hero wrap">
@@ -79,7 +107,7 @@
           </figure>
           <div class="project-info">
             <h3 id="clinic-name">Dental Clinic System</h3>
-            <p class="summary">I built a system for the dental clinic at Arab American University to manage patient records and track treatment across visits.</p>
+            <p class="summary">At Arab American University, I led development of an app that brings patient records, dental charts and treatment history together.</p>
             <p class="stack">Flutter · JavaScript · Oracle</p>
             <button class="btn project-open" type="button" data-dialog="clinic-case" aria-label="View Dental Clinic System case study">View case study<svg aria-hidden="true"><use href="#plus"/></svg></button>
           </div>
@@ -92,7 +120,7 @@
           </figure>
           <div class="project-info">
             <h3 id="retail-name">Retail Reporting</h3>
-            <p class="summary">I brought sales, targets and inventory into one weekly report for the merchandising team at The Giving Movement.</p>
+            <p class="summary">I automated The Giving Movement’s weekly trade report so the team can compare sales, targets and stock in one place.</p>
             <p class="stack">Google Apps Script · Sheets · Tableau</p>
             <button class="btn project-open" type="button" data-dialog="retail-case" aria-label="View Retail Reporting case study">View case study<svg aria-hidden="true"><use href="#plus"/></svg></button>
           </div>
@@ -105,7 +133,7 @@
           </figure>
           <div class="project-info">
             <h3 id="nursery-name">Yasmeen <span class="keep">Al-Sham</span> Nursery</h3>
-            <p class="summary">I built an Arabic storefront where growers can find plants and supplies, fill a cart and request an order on WhatsApp.</p>
+            <p class="summary">Customers at this nursery in Aqqaba order on WhatsApp. I built an Arabic shop that turns their cart into a single message.</p>
             <p class="stack">JavaScript · Cloudflare Workers · D1</p>
             <button class="btn project-open" type="button" data-dialog="nursery-case" aria-label="View Yasmeen Al-Sham Nursery case study">View case study<svg aria-hidden="true"><use href="#plus"/></svg></button>
           </div>
@@ -121,8 +149,8 @@
       </figure>
       <div class="bio">
         <h2 id="about-title">About me<span>.</span></h2>
-        <p>I’m a computer systems engineer from Jenin, Palestine. At Arab American University, I led development of a dental clinic system and stayed on to support the people who use it.</p>
-        <p>I trained in software testing at ASAL Technologies, where I used Cypress for web interfaces and Pytest for APIs. Today I automate retail reports at The Giving Movement.</p>
+        <p>I’m from Jenin, Palestine. When the dental clinic at Arab American University started using the app I helped build, I stayed on part-time to support the staff.</p>
+        <p>My QA training taught me to ask what happens when a step goes wrong. I use that habit in my current work at The Giving Movement, where I check that the numbers in our reports match the source data.</p>
         <div class="bio-links">
           <a href="profile/Imad_Salamah_CV.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#document"/></svg>View CV</a>
           <a href="https://github.com/ImadSalamah" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
@@ -133,54 +161,140 @@
     <div class="background wrap two">
       <section class="experience" id="experience" aria-labelledby="experience-title">
         <h2 id="experience-title">Experience<span>.</span></h2>
-        <ul>
-          <li><div><strong>The Giving Movement</strong><small>Merchandising AI Intern</small></div><time>Oct 2026 – Present</time></li>
-          <li><div><strong>Arab American University</strong><small>Software Engineer, part-time</small></div><time>Dec 2025 – Apr 2026</time></li>
-          <li><div><strong>ASAL Technologies</strong><small>QA Engineering Trainee</small></div><time>Nov 2025 – Jan 2026</time></li>
-          <li><div><strong>ORAPEX</strong><small>Manual QA Trainee</small></div><time>Aug – Dec 2025</time></li>
-        </ul>
+        <ol class="timeline">
+          <li>
+            <details open>
+              <summary><span class="job-date">Oct 2026 – Present</span><strong>The Giving Movement</strong>
+                <span class="role">Merchandising AI Intern</span><span class="disclosure" aria-hidden="true"></span></summary>
+              <p>I automate sales and stock reports and check the totals before the merchandising team uses them.</p>
+            </details>
+          </li>
+          <li>
+            <details open>
+              <summary><span class="job-date">Dec 2025 – Apr 2026</span><strong>Arab American University</strong>
+                <span class="role">Software Engineer, part-time</span><span class="disclosure" aria-hidden="true"></span></summary>
+              <p>I kept the dental clinic system running on university servers and helped staff resolve issues.</p>
+            </details>
+          </li>
+          <li>
+            <details>
+              <summary><span class="job-date">Nov 2025 – Jan 2026</span><strong>ASAL Technologies</strong>
+                <span class="role">QA Engineering Trainee</span><span class="disclosure" aria-hidden="true"></span></summary>
+              <p>I turned requirements into test plans, automated browser checks in Cypress and tested APIs using Postman and Pytest.</p>
+            </details>
+          </li>
+          <li>
+            <details>
+              <summary><span class="job-date">Aug – Dec 2025</span><strong>ORAPEX</strong>
+                <span class="role">Manual QA Trainee</span><span class="disclosure" aria-hidden="true"></span></summary>
+              <p>I wrote manual test cases and documented what I expected, what actually happened and how to reproduce each bug.</p>
+            </details>
+          </li>
+        </ol>
       </section>
       <section id="skills" aria-labelledby="skills-title">
         <h2 id="skills-title">Technical skills<span>.</span></h2>
-        <ul>
-          <li><h3>Quality assurance</h3><p>Test planning, manual testing, test case design and bug reporting in Jira</p></li>
-          <li><h3>Test automation &amp; APIs</h3><p>Cypress, Pytest, Postman, Jenkins and Docker</p></li>
-          <li><h3>Software development</h3><p>JavaScript, Python, Flutter, HTML, CSS and Git</p></li>
-          <li><h3>Data &amp; reporting</h3><p>SQL, Oracle, Google Apps Script, Sheets and Tableau</p></li>
+        <div class="keypad" role="group" aria-label="Choose a tool to see how I use it">
+          <button type="button" class="skill-key" aria-controls="skill-note" aria-pressed="true" data-use="UI automation" data-note="At ASAL, I wrote custom Cypress commands for browser steps that came up in more than one test." style="--key-index:0">
+            <span class="key-face"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 5a10 10 0 1 0 0 14"/><text x="12.5" y="15.2" fill="currentColor" stroke="none" font-size="12" text-anchor="middle" font-weight="720">cy</text></svg><span>Cypress</span></span>
+          </button>
+          <button type="button" class="skill-key" aria-controls="skill-note" aria-pressed="false" data-use="API automation" data-note="I wrote Python tests to check how an API responded to a request, including the status code and the data it returned." style="--key-index:1">
+            <span class="key-face"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20M5 2h6M5 8v11m5-11v14m5-14v8m5-8v5" stroke-width="2.8"/></svg><span>Pytest</span></span>
+          </button>
+          <button type="button" class="skill-key" aria-controls="skill-note" aria-pressed="false" data-use="API testing" data-note="I used Postman to send requests, inspect response bodies and check that the HTTP status matched the expected result." style="--key-index:2">
+            <span class="key-face"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m5 19 9-12 3 3-12 9Zm9-12 4-1-1 4M8 15l-2-2 6-4M16 11l-2 5-2-2"/></svg><span>Postman</span></span>
+          </button>
+          <button type="button" class="skill-key" aria-controls="skill-note" aria-pressed="false" data-use="Bug reporting" data-note="I document the steps to reproduce a defect, what I expected, what happened instead and how severe the issue is." style="--key-index:3">
+            <span class="key-face"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 2h13a4 4 0 0 1 4 4v13a6 6 0 0 1-6-6V8h-5a6 6 0 0 1-6-6ZM2 9h9a4 4 0 0 1 4 4v9a6 6 0 0 1-6-6v-1H8a6 6 0 0 1-6-6ZM2 16h6v6a6 6 0 0 1-6-6Z"/></svg><span>Jira</span></span>
+          </button>
+          <button type="button" class="skill-key" aria-controls="skill-note" aria-pressed="false" data-use="Dental clinic" data-note="I used Flutter to build the clinic screens. What staff could see and do depended on their role." style="--key-index:4">
+            <span class="key-face"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 12 12.5 1H20L6 16zm5 5 7-7h7l-7 7 6 6h-7z"/></svg><span>Flutter</span></span>
+          </button>
+          <button type="button" class="skill-key" aria-controls="skill-note" aria-pressed="false" data-use="Nursery storefront" data-note="I built the Arabic catalogue and cart in JavaScript. The last step turns the selected plants and quantities into a WhatsApp order." style="--key-index:5">
+            <span class="key-face"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2"/><text x="13" y="18" text-anchor="middle" fill="currentColor" stroke="none" font-size="11" font-weight="760">JS</text></svg><span>JavaScript</span></span>
+          </button>
+          <button type="button" class="skill-key" aria-controls="skill-note" aria-pressed="false" data-use="Version control" data-note="I use Git and GitHub to track changes across the projects I maintain, including this portfolio." style="--key-index:6">
+            <span class="key-face"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" transform="rotate(45 12 12)"/><path d="M7 6l10 9M11 10v7"/><g fill="currentColor" stroke="none"><circle cx="11" cy="10" r="2"/><circle cx="16.5" cy="15" r="2"/><circle cx="11" cy="17" r="2"/></g></svg><span>Git</span></span>
+          </button>
+          <button type="button" class="skill-key" aria-controls="skill-note" aria-pressed="false" data-use="Testing environments" data-note="During my QA training, I learned how Docker and Jenkins fit into a team’s build and test process." style="--key-index:7">
+            <span class="key-face"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 13h15q2 0 2-2l3 1-2 2c-3 7-16 8-18-1zM4 10h1m3 0h1m3 0h1m3 0h1M8 7h1m3 0h1m0-3h-1" stroke-width="2.2"/></svg><span>Docker</span></span>
+          </button>
+          <button type="button" class="skill-key" aria-controls="skill-note" aria-pressed="false" data-use="Test scripts" data-note="I used Python with Pytest to write automated checks during my QA training at ASAL." style="--key-index:8">
+            <span class="key-face"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2c-5 0-5 1-5 5h6M7 7H5c-4 0-4 10 0 10h2v-2c0-2 1-3 3-3h4c2 0 3-1 3-3V6c0-3-1-4-5-4Zm0 20c5 0 5-1 5-5h-6m6 0h2c4 0 4-10 0-10h-2M7 17v1c0 3 1 4 5 4M10 4.8h.2m3.8 14.4h.2"/></svg><span>Python</span></span>
+          </button>
+          <button type="button" class="skill-key" aria-controls="skill-note" aria-pressed="false" data-use="Clinic database" data-note="I designed the relationships between tables in Oracle and used SQL to check that the API returned the right patient records." style="--key-index:9">
+            <span class="key-face"><svg aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3.5"/><path d="M4 5.5v13c0 4.7 16 4.7 16 0v-13M4 12c0 4.7 16 4.7 16 0"/></svg><span>SQL</span></span>
+          </button>
+          <button type="button" class="skill-key" aria-controls="skill-note" aria-pressed="false" data-use="Retail automation" data-note="I use Google Apps Script to combine sales, targets and inventory into a weekly report in Google Sheets." style="--key-index:10">
+            <span class="key-face"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 2h11l5 5v15H4zM14 2v6h6M7.5 11h9v7h-9zm4.5 0v7m-4.5-3.5h9"/></svg><span>Sheets</span></span>
+          </button>
+          <button type="button" class="skill-key" aria-controls="skill-note" aria-pressed="false" data-use="Merchandising" data-note="I use Tableau to review sales and stock by style and check the figures that go into retail reports." style="--key-index:11">
+            <span class="key-face"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 8v8m-4-4h8M12 1v4m-2-2h4m-2 16v4m-2-2h4M1 12h4m-2-2v4m16-2h4m-2-2v4M6 4v4M4 6h4m10-2v4m-2-2h4M6 16v4m-2-2h4m10-2v4m-2-2h4"/></svg><span>Tableau</span></span>
+          </button>
+        </div>
+        <div class="skill-note" id="skill-note" aria-live="polite" aria-atomic="true">
+          <h3>Cypress <span>UI automation</span></h3>
+          <p>At ASAL, I wrote custom Cypress commands for browser steps that came up in more than one test.</p>
+        </div>
+      </section>
+    </div>
+    <div class="qualifications section wrap two">
+      <section id="education" aria-labelledby="education-title">
+        <h2 id="education-title">Education<span>.</span></h2>
+        <div class="degree">
+          <p class="course-date">Aug 2021 – Feb 2026</p>
+          <h3>Bachelor’s in Computer Systems Engineering</h3>
+          <p>Arab American University</p>
+          <p class="location">Jenin, Palestine</p>
+          <a class="credential" href="mailto:eamdasalamah@gmail.com?subject=Degree%20certificate%20request"><svg aria-hidden="true"><use href="#award"/></svg>Request a copy of my degree</a>
+        </div>
+        <div class="stamp" aria-hidden="true"><svg viewBox="0 0 80 80"><path d="M3 41h73M40 4v72M13.8 14.8l51 51m0-51-51 51" stroke="currentColor" stroke-width="11"/></svg></div>
+      </section>
+      <section id="training" aria-labelledby="training-title">
+        <h2 id="training-title">Training<span>.</span></h2>
+        <ul class="courses">
+          <li>
+            <div class="course-line"><h3>QA Engineering Training</h3><span class="course-date">Nov – Dec 2025</span></div>
+            <p>ASAL Technologies <span>315 hours</span></p>
+            <p class="course-note">Practical training in manual testing, browser automation and API testing.</p>
+            <button type="button" class="credential" data-dialog="certificate" data-file="asal-qa" data-title="QA Engineering Training" aria-label="View certificate for QA Engineering Training"><svg aria-hidden="true"><use href="#award"/></svg>View certificate</button>
+          </li>
+          <li>
+            <div class="course-line"><h3>Front-End Web Development</h3><time datetime="2023-10">Oct 2023</time></div>
+            <p>Arab American University</p>
+            <p class="course-note">Responsive layouts with HTML5, CSS3, Bootstrap and JavaScript (ES6).</p>
+            <button type="button" class="credential" data-dialog="certificate" data-file="front-end" data-title="Front-End Web Development" aria-label="View certificate for Front-End Web Development"><svg aria-hidden="true"><use href="#award"/></svg>View certificate</button>
+          </li>
+          <li>
+            <div class="course-line"><h3>Advanced JavaScript Bootcamp</h3><time datetime="2023-08-06">Aug 6–10, 2023</time></div>
+            <p>Gaza Sky Geeks <span>30 hours</span></p>
+            <button type="button" class="credential" data-dialog="certificate" data-file="javascript" data-title="Advanced JavaScript Bootcamp" aria-label="View certificate for Advanced JavaScript Bootcamp"><svg aria-hidden="true"><use href="#award"/></svg>View certificate</button>
+          </li>
         </ul>
       </section>
     </div>
-  <section class="section wrap" id="training" aria-labelledby="training-title">
-    <div class="training-intro">
-      <h2 id="training-title">Training<span class="blue">.</span></h2>
-      <div class="stamp" aria-hidden="true"><svg viewBox="0 0 80 80"><path d="M3 41h73M40 4v72M13.8 14.8l51 51m0-51-51 51" stroke="currentColor" stroke-width="11"/></svg></div>
-    </div>
-    <ul class="courses">
-      <li>
-        <div class="course-line"><h3>QA Engineering Training</h3><span class="course-date">Nov – Dec 2025</span></div>
-        <p>ASAL Technologies <span>315 hours</span></p>
-        <p class="course-note">During my practical training, I tested web interfaces and APIs on team projects. ASAL issued the certificate in April 2026.</p>
-      </li>
-      <li>
-        <div class="course-line"><h3>Front-End Web Development</h3><time datetime="2023-10">Oct 2023</time></div>
-        <p>Arab American University</p>
-        <p class="course-note">The course covered responsive web design, HTML5, CSS3, Bootstrap and JavaScript (ES6).</p>
-      </li>
-      <li>
-        <div class="course-line"><h3>Advanced JavaScript Bootcamp</h3><time datetime="2023-08-06">Aug 6–10, 2023</time></div>
-        <p>Gaza Sky Geeks <span>30 hours</span></p>
-      </li>
-    </ul>
-  </section>
   </div>
 </main>
 
 <footer id="contact"><div class="wrap">
   <div class="contact-row">
-    <div><h2>Let’s talk<span class="blue">.</span></h2>
+    <div class="contact-copy"><h2>Let’s talk<span>.</span></h2>
       <div class="address"><a href="mailto:eamdasalamah@gmail.com">eamdasalamah@gmail.com</a><button type="button" aria-label="Copy email address" title="Copy email" class="copy"><svg><use href="#copy"/></svg></button><output class="copied" aria-live="polite"></output></div>
+      <div class="profiles"><a href="https://github.com/ImadSalamah" target="_blank" rel="noopener noreferrer"><svg><use href="#github"/></svg>GitHub</a><a href="https://www.linkedin.com/in/imad-salamah/" target="_blank" rel="noopener noreferrer"><svg><use href="#linkedin"/></svg>LinkedIn</a></div>
     </div>
-    <div class="profiles"><a href="https://github.com/ImadSalamah" target="_blank" rel="noopener noreferrer"><svg><use href="#github"/></svg>GitHub</a><a href="https://www.linkedin.com/in/imad-salamah/" target="_blank" rel="noopener noreferrer"><svg><use href="#linkedin"/></svg>LinkedIn</a></div>
+    <form id="contact-form" action="/api/contact" method="post" aria-label="Contact Imad">
+      <div class="sender">
+        <label>Your name<input type="text" name="name" required maxlength="100" autocomplete="name" dir="auto"></label>
+        <label>Your email<input type="email" name="email" required maxlength="254" autocomplete="email" autocapitalize="none"></label>
+      </div>
+      <label>Message<textarea name="message" rows="4" required maxlength="3000" dir="auto"></textarea></label>
+      <label hidden>Website<input name="website" autocomplete="off" tabindex="-1"></label>
+      <div class="send-row">
+        <button class="btn send" type="submit"><svg aria-hidden="true"><use href="#mail"/></svg><span>Send message</span></button>
+        <p id="form-status" role="status" aria-live="polite"></p>
+      </div>
+      <noscript>Please use the email link to get in touch.</noscript>
+    </form>
   </div>
   <div class="colophon"><span>© <span id="year">2026</span> Imad Salamah</span><a href="#top">Back to top</a></div>
 </div></footer>
@@ -195,10 +309,12 @@
     </div>
     <img src="motion/clinic.webp" width="168" height="168" loading="lazy" alt="">
   </div>
-  <div class="case-body">
-    <p class="case-intro">The system keeps each patient’s dental chart and treatment history together. At a follow-up visit, clinic staff can see what care the patient received and when.</p>
-    <p>I led development of the app, API and database. I set up access permissions for each staff role and supported the clinic after launch.</p>
+  <div class="case-body" role="region" aria-labelledby="clinic-title" tabindex="0">
+    <p class="case-intro">At a follow-up visit, staff need to know what happened last time. The app puts the patient’s chart and treatment history together, so the team can pick up where it left off.</p>
+    <p>I led development of the Flutter app, API and database. I set up permissions for each role and checked that the API returned the right records. After launch, I maintained the system on the university’s servers.</p>
+    <p class="case-result"><strong>50–70%</strong> <span>Estimated reduction in time spent on routine clinic tasks after launch.</span></p>
     <p class="case-tools">Flutter · JavaScript · Oracle</p>
+    <div class="share-row"><button type="button" class="copy-project"><svg aria-hidden="true"><use href="#link"/></svg><span aria-live="polite">Copy project link</span></button></div>
   </div>
 </dialog>
 <dialog class="case" id="retail-case" aria-labelledby="trade-title">
@@ -210,10 +326,11 @@
     </div>
     <img src="motion/retail.webp" width="168" height="168" loading="lazy" alt="">
   </div>
-  <div class="case-body">
-    <p class="case-intro">The merchandising team uses a weekly report to see how online and store sales compare with targets and how much stock is still available.</p>
-    <p>I automated the process of combining sales, targets and inventory in Google Sheets. The team can now compare performance with last week and last year, down to individual styles and colours.</p>
+  <div class="case-body" role="region" aria-labelledby="trade-title" tabindex="0">
+    <p class="case-intro">When a style sells less than expected, the first question is whether it was in stock. Sales, targets and inventory came from separate sources.</p>
+    <p>I used Apps Script to bring sales, targets and inventory into Google Sheets. The team can now compare online and store performance with the previous week and last year, then look at a specific style or colour.</p>
     <p class="case-tools">Google Apps Script · Sheets · Tableau</p>
+    <div class="share-row"><button type="button" class="copy-project"><svg aria-hidden="true"><use href="#link"/></svg><span aria-live="polite">Copy project link</span></button></div>
   </div>
 </dialog>
 <dialog class="case" id="nursery-case" aria-labelledby="nursery-title">
@@ -225,31 +342,27 @@
     </div>
     <img src="motion/nursery.webp" width="168" height="168" loading="lazy" alt="">
   </div>
-  <div class="case-body">
-    <p class="case-intro">Growers can browse the nursery’s Arabic catalogue, choose seedlings and supplies, and send their full order to the nursery in a single WhatsApp message.</p>
-    <p>I built the right-to-left storefront and connected it to a staff dashboard. The nursery team can manage incoming orders and customer accounts in one place.</p>
+  <div class="case-body" role="region" aria-labelledby="nursery-title" tabindex="0">
+    <p class="case-intro">A customer might want several kinds of seedlings and a different quantity of each. I wanted them to be able to send that order without typing out the whole list.</p>
+    <p>I built the right-to-left catalogue and cart. Customers review the plants, supplies and quantities before sending a WhatsApp message. The nursery team manages orders and accounts from a separate dashboard.</p>
     <p class="case-tools">JavaScript · Cloudflare Workers · D1</p>
     <div class="nursery-links">
       <a href="https://yasmeen-alsham-aqqaba.eamdasalamah.chatgpt.site/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#world"/></svg>Visit store</a>
       <a href="https://github.com/ImadSalamah/yasmeen-alsham" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#github"/></svg>View code</a>
     </div>
+    <div class="share-row"><button type="button" class="copy-project"><svg aria-hidden="true"><use href="#link"/></svg><span aria-live="polite">Copy project link</span></button></div>
   </div>
 </dialog>
 
-<dialog id="viewer" aria-labelledby="view-title">
-  <div class="viewer-head"><h2 id="view-title">Macro keypad</h2><button type="button" class="icon-btn close" autofocus aria-label="Close viewer"><svg><use href="#close"/></svg></button></div>
-  <div id="showroom">
-    <img id="keypad-image" width="1500" height="1500" src="motion/console.webp" alt="Mechanical keypad with nine keys" draggable="false">
+<dialog id="certificate" aria-labelledby="certificate-title">
+  <header>
+    <h2 id="certificate-title">Certificate</h2>
+    <button class="icon-btn close" type="button" aria-label="Close certificate" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+  </header>
+  <div class="certificate-image">
+    <p role="status">Loading certificate…</p>
   </div>
-  <div class="viewer-controls">
-    <output id="zoom-level" aria-label="Zoom level">100%</output>
-    <div class="tools">
-      <button type="button" id="zoom-out" class="icon-btn" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button>
-      <button type="button" id="zoom-in" class="icon-btn" aria-label="Zoom in"><svg><use href="#plus"/></svg></button>
-      <button type="button" id="reset" class="icon-btn" aria-label="Reset view"><svg><use href="#undo"/></svg></button>
-    </div>
-  </div>
+  <a class="original" target="_blank" rel="noopener">Open full-size image</a>
 </dialog>
-
 </body>
 </html>

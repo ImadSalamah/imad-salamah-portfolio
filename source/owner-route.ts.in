@@ -1,0 +1,8 @@
+import { env } from 'cloudflare:workers';
+import { isPortfolioOwner } from '../owner';
+import { serveDashboard } from '../dashboard/handler';
+
+export const dynamic = 'force-dynamic';
+export function GET(request: Request) {
+  return serveDashboard(request, isPortfolioOwner(request), env.DB);
+}

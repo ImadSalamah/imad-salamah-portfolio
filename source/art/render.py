@@ -201,6 +201,9 @@ def render(name,size,samples,quality):
     sc.render.image_settings.quality=quality
     sc.render.filepath=str(output/(name+'.webp'))
     bpy.ops.render.render(write_still=True)
+if mode=='skills':
+    exec((base/'skills.py').read_text())
+    sys.exit(0)
 if mode in ('trial','board','still','press'):
     pose=pad();studio(6.26)
     if mode=='press':

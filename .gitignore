@@ -7,3 +7,10 @@ __pycache__/
 .openai/
 .env
 .env.*
+node_modules/
+.site-build/
+.dev.vars*
+*.sqlite*
+*.db
+*.pem
+.wrangler/

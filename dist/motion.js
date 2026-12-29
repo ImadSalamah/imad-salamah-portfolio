@@ -159,22 +159,4 @@ export function initMotion(){
       requestPaint();
     }
   });
-  initViewer();
-}
-
-function initViewer(){
-  const image=$('#keypad-image'),level=$('#zoom-level');
-  const minus=$('#zoom-out'),plus=$('#zoom-in');
-  let zoom=100;
-  function magnify(value){
-    zoom=clamp(value,60,180);
-    image.style.transform='scale('+(zoom/100)+')';
-    level.value=zoom+'%';
-    minus.disabled=zoom===60;
-    plus.disabled=zoom===180;
-  }
-  minus.addEventListener('click',()=>magnify(zoom-20));
-  plus.addEventListener('click',()=>magnify(zoom+20));
-  $('#reset').addEventListener('click',()=>magnify(100));
-  $('#viewer').addEventListener('close',()=>magnify(100));
 }

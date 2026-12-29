@@ -1,0 +1,9 @@
+import hosting from '../.openai/hosting.json';
+
+// Dispatch supplies these two values from the signed-in account. Restrict this
+// permission to the original deployment, including if the source is remixed.
+export function isPortfolioOwner(request: Request): boolean {
+  return hosting.project_id === __OWNER_PROJECT__ &&
+    Boolean(request.headers.get('oai-authenticated-user-id')?.trim()) &&
+    request.headers.get('oai-authenticated-user-email')?.trim().toLowerCase() === __OWNER_EMAIL__;
+}
