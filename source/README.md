@@ -1,6 +1,8 @@
 # Application setup
 
-## Server deployment
+See the [Cloudflare Pages setup](../cloudflare/README.md) for the standalone deployment.
+
+## Sites deployment
 
 The application uses the Sites Vinext starter, its authenticated hosting boundary and a D1 binding named `DB`. The starter provides the Worker entry point, the Vite raw asset loader and the `@/` import alias. Use the starter with Drizzle ORM 0.45.2 and the Cloudflare Workers types. The public repository includes the application and schema, while each deployment provides its own identity settings.
 

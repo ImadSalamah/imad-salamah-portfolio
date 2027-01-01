@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Owner sign-in · Imad Salamah</title><link rel="icon" href="/mark.svg">
+<style nonce="__CSP_NONCE__">
+@font-face{font-family:Inter;src:url('/fonts/inter.woff2') format('woff2');font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}body{background:#101011;color:#f7f6f2;font:16px/1.55 Inter,Arial,sans-serif;margin:0;min-height:100svh;display:grid;place-items:center}
+main{width:min(88%,420px);text-align:center;padding:40px 0}img{width:58px}
+h1{font-size:clamp(2.1rem,6vw,3rem);font-weight:560;line-height:1.1;letter-spacing:-.06em;margin:36px 0 12px}span{color:#ff6729}p{color:#c1c1c5;margin:0 auto 30px}
+#google{display:flex;justify-content:center;min-height:44px}#status{font-size:.94rem;margin:12px 0;min-height:32px;color:#ff956b}a{color:inherit;text-underline-offset:.29rem}
+</style></head>
+<body><main>
+<img src="/mark.svg" alt="Imad Salamah">
+<h1>Owner sign-in<span>.</span></h1>
+<p>Sign in with the Google account that manages this portfolio.</p>
+<div id="google"></div><p role="status" id="status">Loading Google sign-in…</p>
+<a href="/">View portfolio</a></main>
+<script nonce="__CSP_NONCE__">
+const statusText=document.getElementById('status');
+async function authorize({credential}){
+  statusText.textContent='Checking account…';
+  try{
+    const reply=await fetch(location.pathname,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({credential})});
+    if(reply.status===204){location.replace(location.pathname);return;}
+    statusText.textContent=reply.status===404?'Access denied. Check the account or reload to try again.':'Sign-in unavailable. Please try again later.';
+  }catch{statusText.textContent='Check your connection and try again.';}
+}
+function start(){
+  if(!window.google?.accounts?.id){statusText.textContent='Google sign-in could not load. Please reload this page.';return;}
+  statusText.textContent='';
+  google.accounts.id.initialize({client_id:'__GOOGLE_CLIENT__',nonce:'__CHALLENGE__',callback:authorize,auto_select:false});
+  google.accounts.id.renderButton(document.getElementById('google'),{type:'standard',theme:'outline',size:'large',shape:'pill',text:'signin_with'});
+}
+window.addEventListener('load',start,{once:true});
+</script>
+<script async src="https://accounts.google.com/gsi/client"></script>
+</body></html>

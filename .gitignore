@@ -14,3 +14,5 @@ node_modules/
 *.db
 *.pem
 .wrangler/
+
+/cloudflare-dist/

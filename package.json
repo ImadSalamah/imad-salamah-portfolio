@@ -2,11 +2,25 @@
   "name": "imad-salamah-portfolio",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=24" },
+  "engines": {
+    "node": ">=22.16.0"
+  },
   "scripts": {
     "test": "node --import tsx source/test-dashboard.mjs",
     "static": "node source/prepare.mjs",
-    "site": "node source/prepare.mjs --site"
+    "site": "node source/prepare.mjs --site",
+    "build": "node source/build-pages.mjs",
+    "test:pages": "npm run build && node source/test-pages.mjs"
   },
-  "devDependencies": { "tsx": "4.22.1" }
+  "devDependencies": {
+    "tsx": "4.22.1",
+    "esbuild": "0.28.2",
+    "miniflare": "4.20260515.0",
+    "@cloudflare/workers-types": "4.20260515.1",
+    "typescript": "5.9.3"
+  },
+  "dependencies": {
+    "drizzle-orm": "0.45.2",
+    "jose": "6.3.1"
+  }
 }

@@ -2,6 +2,10 @@
 
 I test applications and APIs and build software for people who use it every day. This portfolio covers the dental clinic at Arab American University, retail reporting for The Giving Movement and the Arabic storefront for Yasmeen Al-Sham Nursery.
 
+## Publish on Cloudflare Pages
+
+Use the repository root with `npm run build` and publish `cloudflare-dist`. The Pages Worker supports a D1 database and a private Google sign-in for the owner. See [Cloudflare setup](cloudflare/README.md) for the deployment and verification steps.
+
 ## Preview the portfolio
 
 Serve the checked-in [dist](dist) directory from the repository root.
@@ -32,8 +36,9 @@ The server checks the signed-in owner before querying the database. The private 
 Use Node 24. The test suite uses synthetic data in an in-memory SQLite database.
 
 ```sh
-npm install
+npm ci
 npm test
+npm run test:pages
 ```
 
-See [server setup and artwork](source/README.md) for the Sites deployment and the optional Blender pipeline. Pushing changes to this repository is independent of publishing the live site.
+See [server setup and artwork](source/README.md) for the separate Sites deployment and the optional Blender pipeline. Pushing changes to this repository is independent of publishing the live site.

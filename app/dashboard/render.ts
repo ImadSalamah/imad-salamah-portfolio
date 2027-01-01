@@ -70,7 +70,7 @@ function projects(report:Report) {
     </li>`).join('')}</ul></aside>`;
 }
 
-export function renderDashboard(report:Report,assets:{nonce:string,css:string,client:string}) {
+export function renderDashboard(report:Report,assets:{nonce:string,css:string,client:string,logout?:boolean}) {
   const { range, totals, from, today, monthly, points, now }=report;
   const { nonce, css, client }=assets;
   const label = from===today ? date(today) : date(from,from.slice(0,4)!==today.slice(0,4))+' – '+date(today);
@@ -102,6 +102,6 @@ export function renderDashboard(report:Report,assets:{nonce:string,css:string,cl
         ${projects(report)}
       </div>
       ${inbox(report)}
-      <footer class="row"><span>Imad Salamah</span><span>Updated ${now.toISOString().slice(11,16)} UTC</span></footer>
+      <footer class="row">${assets.logout?'<form method="post" action="?logout=1"><button class="sign-out" type="submit">Sign out</button></form>':'<span>Imad Salamah</span>'}<span>Updated ${now.toISOString().slice(11,16)} UTC</span></footer>
     </main><script nonce="${nonce}">${client}</script></body></html>`;
 }

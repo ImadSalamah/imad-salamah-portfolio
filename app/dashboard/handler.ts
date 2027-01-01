@@ -11,18 +11,18 @@ const privateHeaders = {
   'X-Content-Type-Options':'nosniff',
   'Content-Security-Policy':"default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
 };
-export async function serveDashboard(request: Request, allowed:boolean, db?:D1Database) {
+export async function serveDashboard(request: Request, allowed:boolean, db?:D1Database, logout=false) {
   // No inbox data, client script, HTML or queries before the owner check.
   if (!allowed) return new Response('Not found', {status:404, headers:privateHeaders});
   try {
     if (!db) throw Error('Missing database');
     const report = await readDashboard(db,new URL(request.url),new Date());
     const nonce = crypto.randomUUID().replaceAll('-','');
-    const html = renderDashboard(report,{nonce,css,client});
+    const html = renderDashboard(report,{nonce,css,client,logout});
     return new Response(html,{headers:{
       ...privateHeaders,
       'Content-Type':'text/html; charset=utf-8',
-      'Content-Security-Policy':privateHeaders['Content-Security-Policy']+
+      'Content-Security-Policy':privateHeaders['Content-Security-Policy'].replace("form-action 'none'", logout ? "form-action 'self'" : "form-action 'none'")+
         "; img-src 'self'; font-src 'self'; script-src 'nonce-"+nonce+"'; style-src 'nonce-"+nonce+"'"
     }});
   } catch {
