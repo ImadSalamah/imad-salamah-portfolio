@@ -4,7 +4,7 @@ I test applications and APIs and build software for people who use it every day.
 
 ## Publish on Cloudflare Pages
 
-Use the repository root with `npm run build` and publish `cloudflare-dist`. The Pages Worker supports a D1 database and a private Google sign-in for the owner. See [Cloudflare setup](cloudflare/README.md) for the deployment and verification steps.
+Use the repository root with `npm run build` and publish `cloudflare-dist`. The Pages Worker supports a D1 database and a single owner account with email and password sign-in. See [Cloudflare setup](cloudflare/README.md) for the deployment and verification steps.
 
 ## Preview the portfolio
 

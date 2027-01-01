@@ -12,7 +12,7 @@ async function route(r:Request,env:Cloudflare.Env){
   if(config && path.replace(/\/$/,'')===config.path){
     if(r.method==='POST')return access(r,config);
     if(r.method!=='GET')return deny();
-    if(!await signedIn(r,config))return signIn(config);
+    if(!await signedIn(r,config))return signIn(r,config);
     return serveDashboard(r,true,env.DB,true);
   }
   if(path==='/api/activity'||path==='/api/contact'){

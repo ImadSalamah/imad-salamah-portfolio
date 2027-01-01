@@ -1,4 +1,10 @@
 const tables= [ ...BASE_TABLES,
+  `CREATE TABLE IF NOT EXISTS portfolio_owner (
+    id INTEGER PRIMARY KEY CHECK (id = 1), email TEXT NOT NULL, salt TEXT NOT NULL,
+    verifier TEXT, setup_device TEXT, setup_expires INTEGER NOT NULL DEFAULT 0
+  )`,
+  'CREATE TABLE IF NOT EXISTS login_attempts (bucket TEXT PRIMARY KEY, attempts INTEGER NOT NULL, until_time INTEGER NOT NULL)',
+  'CREATE INDEX IF NOT EXISTS attempt_expiry ON login_attempts(until_time)',
   'CREATE TABLE IF NOT EXISTS owner_sessions (digest TEXT PRIMARY KEY, owner TEXT NOT NULL, subject TEXT NOT NULL, expires INTEGER NOT NULL)',
   'CREATE INDEX IF NOT EXISTS session_expiry ON owner_sessions(expires)',
   'CREATE INDEX IF NOT EXISTS messages_by_date ON contact_messages(received_at DESC, id DESC)'

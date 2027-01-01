@@ -1,26 +1,34 @@
 # Cloudflare Pages deployment
 
-The public portfolio, contact form, analytics and owner dashboard run on Pages with a D1 binding. Visitors can see the portfolio without a Google account. Only the owner sign-in page loads Google's sign-in library.
+The public portfolio, contact form, analytics and private dashboard run on Pages with a D1 binding. Visitors can browse without an account. The site has one owner, who signs in using an email address and a password. There is no public registration or external sign-in provider.
 
 ## Deploy from GitHub
 
-1. In Cloudflare Workers & Pages, create a Pages project and import the portfolio repository. Select `main` and keep the root at the repository root.
-2. Choose no framework preset. Set the build command to `npm run build` and the output directory to `cloudflare-dist`. Use Node 22.16 or later. Publish the production branch.
-3. Create a dedicated D1 database and bind it as `DB` in production. Redeploy after changing bindings. On first use the Worker creates the contact, activity and session tables if missing. No existing data is imported. Without D1 the public form opens a draft in the visitor’s email app, and private routes are disabled.
-4. To enable owner sign-in, register a Web application client in [Google Auth Platform](https://console.cloud.google.com/auth/clients). Add the production origin (scheme and host only) under Authorized JavaScript origins. This uses the Google Identity Services popup callback. It does not need a client secret. If the app is in testing, include the owner in the test audience.
-5. In the production Pages settings, provide the three server settings below and redeploy. Keep production D1 and authentication settings off branch previews.
+1. Create a Pages project and import this repository. Select `main` and keep the root at the repository root.
+2. Choose no framework preset. Set the build command to `npm run build` and the output directory to `cloudflare-dist`. Use Node 22.16 or later.
+3. Create a dedicated D1 database and bind it as `DB` for production. The Worker creates any missing tables on first use. No existing data is imported. Without D1 the form opens a draft in the visitor’s email app and private routes stay disabled.
+4. Create two production secrets. Set `OWNER_ROUTE` to a private lowercase path segment made of letters, digits and hyphens. Set `OWNER_EMAIL` to the address of the only authorized owner. Keep the database binding and owner settings off branch previews.
+5. Redeploy after saving settings. Only publish the build directory. Do not add setup identifiers, deployment settings, passwords or inbox data to the repository.
 
-| Setting | Value |
-| --- | --- |
-| `OWNER_ROUTE` | A single private path segment. Use lowercase letters, digits and hyphens. |
-| `OWNER_EMAIL` | The exact Google account allowed to manage the portfolio. |
-| `GOOGLE_CLIENT_ID` | The Web application OAuth client ID. |
-| `OWNER_GOOGLE_SUB` | Optional Google account subject ID for additional pinning. Required for third-party email addresses outside Gmail and Google Workspace. |
+## First password
 
-Open the configured route to sign in. The server validates the Google ID token and checks the authorized email and login challenge. Sessions expire after six hours. Sign out to invalidate the current session and clear its cookie. If any required setting is missing, the dashboard stays disabled. Keep the route and owner settings in the Pages dashboard.
+Open the configured dashboard path with `?setup=1` in a private browser session you control. The page shows the reference of a secure browser cookie. This reference alone cannot sign you in. Only approve your own browser. Never approve a reference supplied by a visitor.
+
+From the authenticated Cloudflare dashboard, go to the project's D1 database, open Console and run this statement after substituting that browser's 64-character reference. An uninitialized owner row must already exist from the preceding step.
+
+```sql
+UPDATE portfolio_owner
+SET setup_device = '<your browser reference>', setup_expires = unixepoch() + 7200
+WHERE id = 1 AND verifier IS NULL
+RETURNING id;
+```
+
+In the same browser, select **Check approval**. Set and confirm a unique password of at least 15 characters, then save. The browser approval expires after two hours and is consumed on first use. If it expires before setup, repeat these steps for your current browser. Once set, the password cannot be replaced by revisiting this page or running the approval query.
+
+Use the normal private path without any query string for subsequent sign-ins. The browser does the 600,000-iteration PBKDF2-SHA256 derivation over TLS with a random account salt. The Worker treats the result as a credential, applies a separate server-side derivation and saves only a verifier. Failed and successful login requests count toward rate limits. Sessions expire after six hours. Use **Sign out** on shared devices.
 
 ## Verification
 
-Run `npm ci`, `npm test` and `npm run test:pages`. The second suite uses the compiled Worker with a temporary Miniflare D1 database and a mock identity provider. It covers the original public form, repeat submissions, anonymous counts, Google account matching, session use and logout. After deployment, confirm the public page in a signed-out window, then open the private dashboard using the approved account.
+Run `npm ci`, `npm test`, `npm run test:pages` and `npx tsc -p cloudflare/tsconfig.json`. The Pages suite runs locally with a temporary D1 database. It tests first-use approval, ownership checks, expiration, throttling, session revocation, the contact inbox and aggregate counters. Confirm the public page on the production domain, then open the private path to verify the sign-in form.
 
-The [Pages worker](worker.ts) serves the root and API endpoints. Only the output directory is intended for deployment. It contains public assets and the Pages server entry point. Keep other repository files, certificates outside the public assets, local state and login settings outside this directory.
+The [Pages Worker](worker.ts) serves the root, authenticated dashboard and API endpoints. The [build script](../source/build-pages.mjs) copies the public assets and compiles the Worker. Keep certificates outside the public assets, local state and credentials out of the published directory.

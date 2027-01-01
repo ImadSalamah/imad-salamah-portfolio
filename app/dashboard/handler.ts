@@ -7,7 +7,7 @@ const privateHeaders = {
   'Cache-Control':'private, no-store, max-age=0',
   'X-Robots-Tag':'noindex, nofollow, noarchive, nosnippet',
   'X-Frame-Options':'DENY',
-  'Referrer-Policy':'no-referrer',
+  'Referrer-Policy':'strict-origin',
   'X-Content-Type-Options':'nosniff',
   'Content-Security-Policy':"default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
 };

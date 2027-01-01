@@ -1,38 +1,130 @@
 <!doctype html>
 <html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<title>Owner sign-in · Imad Salamah</title><link rel="icon" href="/mark.svg">
+<title>__TITLE__ · Imad Salamah</title>
+<link rel="icon" href="/mark.svg">
+<script nonce="__CSP_NONCE__">try{if(localStorage.getItem('imad-theme')==='light')document.documentElement.className='light'}catch{}</script>
 <style nonce="__CSP_NONCE__">
 @font-face{font-family:Inter;src:url('/fonts/inter.woff2') format('woff2');font-weight:100 900;font-display:swap}
-*{box-sizing:border-box}body{background:#101011;color:#f7f6f2;font:16px/1.55 Inter,Arial,sans-serif;margin:0;min-height:100svh;display:grid;place-items:center}
-main{width:min(88%,420px);text-align:center;padding:40px 0}img{width:58px}
-h1{font-size:clamp(2.1rem,6vw,3rem);font-weight:560;line-height:1.1;letter-spacing:-.06em;margin:36px 0 12px}span{color:#ff6729}p{color:#c1c1c5;margin:0 auto 30px}
-#google{display:flex;justify-content:center;min-height:44px}#status{font-size:.94rem;margin:12px 0;min-height:32px;color:#ff956b}a{color:inherit;text-underline-offset:.29rem}
-</style></head>
-<body><main>
-<img src="/mark.svg" alt="Imad Salamah">
-<h1>Owner sign-in<span>.</span></h1>
-<p>Sign in with the Google account that manages this portfolio.</p>
-<div id="google"></div><p role="status" id="status">Loading Google sign-in…</p>
-<a href="/">View portfolio</a></main>
+*{box-sizing:border-box}
+html{color-scheme:dark;--paper:#101011;--field:#19191b;--ink:#f7f6f2;--line:#404042;--secondary:#bdbdbf;--spot:#ff6932;--warn:#ffac90}
+.light{color-scheme:light;--paper:#f7f6f2;--field:#fff;--ink:#171719;--line:#bcbbc1;--secondary:#525258;--spot:#c03d09;--warn:#ab3100}
+body{background:var(--paper);color:var(--ink);font:16px/1.5 Inter,Arial,sans-serif;margin:0;min-height:100svh;display:grid;place-items:center;padding:clamp(22px,6vw,64px)}
+main{width:min(100%,420px);min-width:0}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:21px}
+svg{width:50px;height:30px;display:block}
+header span{color:var(--secondary);font:500 .74rem/1.4 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}
+a{color:inherit;text-underline-offset:.3rem}
+h1{font-size:clamp(2.05rem,6vw,2.8rem);font-weight:560;line-height:1.1;letter-spacing:-.06em;margin:40px 0 12px;text-wrap:balance}
+h1 span{color:var(--spot)}
+p{color:var(--secondary);margin:0}
+label{display:block;font-size:.92rem;font-weight:550;margin:22px 0 7px}
+input,button{font:inherit;color:inherit}
+input{background:var(--field);border:1px solid var(--line);border-radius:10px;padding:12px 14px;width:100%;min-height:50px}
+input[readonly]{color:var(--secondary)}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--spot);outline-offset:4px}
+.submit{width:100%;background:#ff692f;color:#121212;font-weight:610;border:0;border-radius:100px;min-height:52px;margin-top:26px}
+.submit:hover{background:#ff8351}.submit:disabled{opacity:.65;cursor:progress}
+#status{font-size:.93rem;margin:12px 0;min-height:23px;color:var(--warn)}
+.back{display:inline-block;padding:6px 0;color:var(--secondary);font-size:.93rem}
+small{display:block;color:var(--secondary);margin-top:8px;font-size:.875rem}
+code{display:block;font:14px/1.6 ui-monospace,monospace;word-break:break-all;margin:8px 0 20px}
+.password{position:relative}.password input{padding-right:70px}
+#reveal{position:absolute;right:7px;top:5px;border:0;background:transparent;color:var(--secondary);height:40px;min-width:50px;font-size:.85rem}
+#reveal:hover,.back:hover{color:var(--ink)}
+[hidden],body:not([data-mode=setup]) .first,body:not([data-mode=pending]) .pending,body[data-mode=pending] form,body:not([data-mode=login]) .returning{display:none}
+</style>
+</head>
+<body data-mode="__MODE__">
+<main>
+<header>
+<a href="/" aria-label="Imad Salamah, home"><svg viewBox="0 0 70 40" aria-hidden="true"><path fill="currentColor" d="M1 2h18v7h-5v22h5v7H1v-7h5V9H1zM31 2h25l-6 8H32.5a3 3 0 0 0-3 3 3 3 0 0 0 3 3H44c7.6 0 12 4.5 12 10.9S51.5 38 44 38H20l6-8h18a3 3 0 0 0 3-3 3 3 0 0 0-3-3H33c-7.6 0-12-4.5-12-10.9C21 7 25.2 2 31 2Z"/><rect x="60" y="29" width="9" height="9" rx="1.8" fill="#ff6228"/></svg></a>
+<span>Private dashboard</span>
+</header>
+<h1>__TITLE__<span>.</span></h1>
+<p class="pending">This browser needs approval in Cloudflare before you can set a password.</p>
+<div class="pending"><small>Browser reference</small><code id="device-ref">__DEVICE_ID__</code><a href="?setup=1">Check approval</a></div>
+<p class="first">Use this password with your email to sign in on any device.</p>
+<p class="returning">Sign in to see your visits and messages.</p>
+<form method="post" id="login">
+<label for="email">Email</label>
+<input id="email" name="email" type="email" required autocapitalize="none" spellcheck="false" maxlength="254" autocomplete="username" __OWNER__>
+<label for="password">Password</label>
+<div class="password">
+<input id="password" name="password" type="password" autocomplete="__PASSWORD_KIND__" maxlength="256" required>
+<button id="reveal" type="button" aria-label="Show password">Show</button>
+</div>
+<div class="first">
+<small id="hint">Use at least 15 characters. A few unrelated words work well.</small>
+<label for="repeat">Confirm password</label>
+<input id="repeat" name="confirmation" type="password" autocomplete="new-password" maxlength="256" disabled>
+</div>
+<button class="submit" type="submit" disabled>__BUTTON__</button>
+<p role="status" id="status"></p>
+<noscript>Turn on JavaScript to sign in.</noscript>
+</form>
+<a class="back" href="/">← Back to portfolio</a>
+</main>
 <script nonce="__CSP_NONCE__">
-const statusText=document.getElementById('status');
-async function authorize({credential}){
-  statusText.textContent='Checking account…';
+const $=id=>document.getElementById(id);
+const form=$('login'),submit=form.querySelector('.submit'),statusLine=$('status');
+const first=document.body.dataset.mode==='setup',label=submit.textContent;
+const password=$('password'),repeat=$('repeat'),email=$('email');
+if(first){
+  repeat.disabled=false;
+  repeat.required=true;
+  password.setAttribute('aria-describedby','hint');
+}
+$('reveal').addEventListener('click',e=>{
+  const show=password.type==='password';
+  password.type=show?'text':'password';
+  e.currentTarget.textContent=show?'Hide':'Show';
+  e.currentTarget.setAttribute('aria-label',show?'Hide password':'Show password');
+});
+async function derive(value){
+  const utf8=new TextEncoder();
+  const key=await crypto.subtle.importKey('raw',utf8.encode(value),'PBKDF2',false,['deriveBits']);
+  const bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',iterations:600000,
+    salt:utf8.encode('portfolio-v1:__SALT__')},key,256);
+  return Array.from(new Uint8Array(bits),v=>v.toString(16).padStart(2,'0')).join('');
+}
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(submit.disabled)return;
+  const value=password.value.normalize('NFC');
+  if(first){
+    if(Array.from(value).length<15||!value.trim()){
+      statusLine.textContent='Choose a password with at least 15 characters.';password.focus();return;
+    }
+    if(/^(.)\1+$/u.test(value)||/^(1234567890|password|qwerty|imad[ ._-]*salamah)[0-9!@#$._-]*$/i.test(value)||value.toLowerCase()===email.value.toLowerCase()){
+      statusLine.textContent='Choose a less predictable password.';password.focus();return;
+    }
+    if(value!==repeat.value.normalize('NFC')){
+      statusLine.textContent='The passwords do not match.';repeat.focus();return;
+    }
+  }
+  submit.disabled=true;
+  submit.textContent=first?'Saving…':'Signing in…';
+  statusLine.textContent='';
   try{
-    const reply=await fetch(location.pathname,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({credential})});
-    if(reply.status===204){location.replace(location.pathname);return;}
-    statusText.textContent=reply.status===404?'Access denied. Check the account or reload to try again.':'Sign-in unavailable. Please try again later.';
-  }catch{statusText.textContent='Check your connection and try again.';}
-}
-function start(){
-  if(!window.google?.accounts?.id){statusText.textContent='Google sign-in could not load. Please reload this page.';return;}
-  statusText.textContent='';
-  google.accounts.id.initialize({client_id:'__GOOGLE_CLIENT__',nonce:'__CHALLENGE__',callback:authorize,auto_select:false});
-  google.accounts.id.renderButton(document.getElementById('google'),{type:'standard',theme:'outline',size:'large',shape:'pill',text:'signin_with'});
-}
-window.addEventListener('load',start,{once:true});
+    const payload={email:email.value.trim(),proof:await derive(value)};
+    const result=await fetch(location.pathname+(first?'?setup=1':''),{
+      method:'POST',credentials:'same-origin',redirect:'error',
+      headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)
+    });
+    if(result.status===204){
+      form.reset();location.replace(location.pathname);return;
+    }
+    statusLine.textContent=result.status===429?'Too many attempts. Try again in 10 minutes.':
+      result.status===403?'This setup window expired or was already used. Reload the page.':
+      result.status===401?'Check your email and password.':'Unable to sign in. Please try again.';
+  }catch{statusLine.textContent='Connection interrupted. Reload and try again.';}
+  submit.disabled=false;
+  submit.textContent=label;
+});
+if(document.body.dataset.mode!=='pending')submit.disabled=false;
 </script>
-<script async src="https://accounts.google.com/gsi/client"></script>
 </body></html>
