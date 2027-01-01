@@ -6,6 +6,7 @@ declare namespace Cloudflare {
     DB?: D1Database;
     OWNER_ROUTE?:string;
     OWNER_EMAIL?:string;
+    ALERT_EMAIL?:string;
   }
 }
 // Cloudflare extends Web Crypto beyond the browser DOM declarations.

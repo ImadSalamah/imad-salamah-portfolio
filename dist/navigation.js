@@ -129,7 +129,7 @@ function displayCertificate(dialog, button) {
   const frame = dialog.querySelector('.certificate-image');
   const status = document.createElement('p');
   const image = new Image();
-  const url = file === 'university' ? '/api/diploma' : 'certificates/' + file + '.png';
+  const url = /^[0-9a-f]{32}\.(png|jpg|webp)$/.test(file) ? '/media/' + file : 'certificates/' + file + '.png';
   dialog.querySelector('h2').textContent = title;
   dialog.querySelector('.original').href = url;
   frame.style.aspectRatio = file === 'university' ? '1940/1376' : '1964/1412';
@@ -137,7 +137,11 @@ function displayCertificate(dialog, button) {
   status.textContent = 'Loading certificate…';
   frame.replaceChildren(status);
   image.alt = title + ' certificate awarded to Imad Salamah';
-  image.addEventListener('load', () => status.replaceWith(image));
+  image.addEventListener('load', () => {
+    if(!status.isConnected)return;
+    frame.style.aspectRatio=image.naturalWidth+'/'+image.naturalHeight;
+    status.replaceWith(image);
+  });
   image.addEventListener('error', () => {
     status.textContent = 'Preview unavailable. Please open the full-size image.';
   });

@@ -1,5 +1,8 @@
 import {defaults,validateContent,type Content,type Published} from '../app/content';
 import {aboutText} from '../app/experience';
+import {snapshot,attach,checkFiles,conflict,reject as error,parts,validPDF,stage,download,history,revision as lookupRevision,restore} from './versions';
+import template from '../app/portfolio.html?raw';
+import {renderExperience} from '../app/experience';
 import {prepareDb} from './database';
 import {deny} from './auth';
 
@@ -12,8 +15,6 @@ export async function published(db:D1Database):Promise<Published> {
     cvVersion:row.cv_version,cvSize:row.cv_size};
 }
 const headers={'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','X-Robots-Tag':'noindex'};
-const error=(message:string,status=400)=>Response.json({error:message},{status,headers});
-const conflict=()=>error('A newer version was published. Reload before editing again.',409);
 const maxPDF=5*1024*1024;
 const maxContent=256*1024;
 
@@ -44,36 +45,50 @@ export async function update(r:Request,db:D1Database,kind:string) {
      r.headers.get('sec-fetch-site')!=='same-origin'||!revision||!/^\d{1,12}$/.test(revision))return deny();
   const v=Number(revision);
   const type=r.headers.get('content-type')?.split(';')[0];
-  if(kind==='content'&&type==='application/json') {
+  if(kind==='media') {
+    const file=await readBytes(r,maxPDF);
+    if(!file)return error('Choose a file of up to 5 MB.',413);
+    return stage(db,file,type||'');
+  }
+  if(['content','preview','history','restore'].includes(kind)&&type==='application/json') {
     const bytes=await readBytes(r,maxContent);
     if(!bytes)return error('Portfolio content is too large.',413);
     let content:Content;
-    try{content=validateContent(JSON.parse(new TextDecoder().decode(bytes)));}
+    try{
+      const value=JSON.parse(new TextDecoder().decode(bytes));
+      if(kind==='history')return history(db,Number.isSafeInteger(value?.before)?value.before:0);
+      if(kind==='restore'||(kind==='preview'&&value?.historyId)){
+        const row=await lookupRevision(db,value?.historyId);
+        if(!row)return error('This version is not available.',404);
+        if(kind==='restore')return restore(db,row,v,value.cvVersion);
+        content=validateContent(JSON.parse(row.payload));
+      }else content=validateContent(value);
+    }
     catch(e){return error(e instanceof SyntaxError?'Invalid content.':(e as Error).message);}
-    const result=await db.prepare('UPDATE portfolio_content SET payload=?,version=version+1 WHERE id=1 AND version=?')
-      .bind(JSON.stringify(content),v).run();
-    if(result.meta.changes!==1)return conflict();
+    if(kind==='preview'){
+      const shell=template.replaceAll('__SITE_ORIGIN__',url.origin).replace('__DEGREE_ACTION__',PUBLIC_DEGREE_LINK)
+        .replace('<!--owner-tools-->','').replace('<html lang="en">','<html lang="en" data-preview="true">');
+      return Response.json({html:renderExperience(shell,new Date(),content)},{headers});
+    }
+    if(!await checkFiles(db,content))return error('An upload expired. Please select that file again.',409);
+    const result=await db.batch([
+      ...snapshot(db,'Portfolio update','version=?',[v]),...attach(db,content,v),
+      db.prepare('UPDATE portfolio_content SET payload=?,version=version+1 WHERE id=1 AND version=?')
+        .bind(JSON.stringify(content),v)
+    ]);
+    if(result.at(-1)?.meta.changes!==1)return conflict();
     return Response.json({version:v+1,content,aboutDisplay:aboutText(content)},{headers});
   }
   if(kind!=='cv'||type!=='application/pdf')return deny();
   const bytes=await readBytes(r,maxPDF);
   if(!bytes)return error('Choose a PDF up to 5 MB.',413);
-  const decode=new TextDecoder('latin1');
-  const head=decode.decode(bytes.subarray(0,12)),tail=decode.decode(bytes.subarray(-4096));
-  if(!/^%PDF-(1\.\d|2\.0)\s/.test(head)||!tail.includes('startxref')||!/%{2}EOF\s*$/.test(tail))
-    return error('The file does not look like a complete PDF. Please export it again.');
-  // Keep each row well below D1's row limit. A single transactional batch
-  // makes the change atomic and leaves the previous PDF intact on failure.
+  if(!validPDF(bytes))return error('The file does not look like a complete PDF. Please export it again.');
   const guard='EXISTS (SELECT 1 FROM portfolio_content WHERE id=1 AND cv_version=?)';
-  const writes=[db.prepare('DELETE FROM portfolio_cv WHERE '+guard).bind(v)];
-  const block=384*1024;
-  for(let i=0;i<bytes.length;i+=block){
-    const chunk=bytes.subarray(i,i+block);
-    let binary='';
-    for(let j=0;j<chunk.length;j+=8192)binary+=String.fromCharCode(...chunk.subarray(j,j+8192));
-    writes.push(db.prepare('INSERT INTO portfolio_cv (part,data) SELECT ?,? WHERE '+guard)
-      .bind(i/block,btoa(binary),v));
-  }
+  const writes=[
+    ...snapshot(db,'CV upload','cv_version=?',[v]),
+    db.prepare('DELETE FROM portfolio_cv WHERE '+guard).bind(v),
+    ...parts(bytes).map((data,i)=>db.prepare('INSERT INTO portfolio_cv (part,data) SELECT ?,? WHERE '+guard).bind(i,data,v))
+  ];
   writes.push(db.prepare('UPDATE portfolio_content SET cv_size=?,cv_version=cv_version+1 WHERE id=1 AND cv_version=?').bind(bytes.length,v));
   const result=await db.batch(writes);
   if(result.at(-1)?.meta.changes!==1)return conflict();
@@ -84,16 +99,5 @@ export async function pdf(r:Request,db:D1Database,assets:Fetcher) {
   await prepareDb(db);
   const {results}=await db.prepare('SELECT data FROM portfolio_cv ORDER BY part').all<{data:string}>();
   if(!results.length)return assets.fetch(r);
-  const chunks=results.map(row=>{
-    const data=atob(row.data);
-    const part=new Uint8Array(data.length);
-    for(let i=0;i<data.length;i++)part[i]=data.charCodeAt(i);
-    return part;
-  });
-  const file=new Blob(chunks,{type:'application/pdf'});
-  return new Response(r.method==='HEAD'?null:file,{headers:{
-    ...headers,'Content-Type':'application/pdf','Content-Length':String(file.size),
-    'Content-Disposition':'inline; filename="Imad_Salamah_CV.pdf"',
-    'Referrer-Policy':'no-referrer','X-Frame-Options':'SAMEORIGIN'
-  }});
+  return download(r,results,'application/pdf','Imad_Salamah_CV.pdf');
 }

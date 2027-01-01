@@ -1,4 +1,4 @@
-import {defaults,skillNames,type Content} from '../content';
+import {defaults,type Content} from '../content';
 import { ranges, pageSize, type Letter, type Report } from './data';
 
 const metrics = ['Page views','Project opens','CV downloads','Messages'];
@@ -80,8 +80,12 @@ function projects(report:Report,content:Content) {
       <progress aria-label="${esc(p.title)}" max="${totals[1]||1}" value="${p.count}"></progress></div>
     </li>`).join('')}</ul></aside>`;
 }
-function skills(report:Report){
-  const entries=Object.entries(skillNames).map(([id,label])=>({label,count:report.skills[id]}))
+function skills(report:Report,content:Content){
+  const labels=new Map(content.skills.map(s=>[s.id,s.name+(s.visible?'':' (hidden)')]));
+  const entries=Array.from(labels,([id,label])=>({label:esc(label),count:report.skills[id]||0}));
+  const archived=Object.entries(report.skills).reduce((n,[id,count])=>n+(labels.has(id)?0:count),0);
+  if(archived)entries.push({label:'Removed skills',count:archived});
+  entries
     .sort((a,b)=>b.count-a.count);
   const total=entries.reduce((sum,entry)=>sum+entry.count,0);
   return `<section class="panel ranking" aria-labelledby="ranking-title">
@@ -120,7 +124,7 @@ export function renderDashboard(report:Report,assets:{nonce:string,css:string,cl
         </section>
         ${projects(report,assets.content||defaults)}
       </div>
-      ${skills(report)}
+      ${skills(report,assets.content||defaults)}
       ${inbox(report)}
       <footer class="row">${assets.logout?'<form method="post" action="?logout=1"><button class="sign-out" type="submit">Sign out</button></form>':'<span>Imad Salamah</span>'}<span>Updated ${now.toISOString().slice(11,16)} UTC</span></footer>
     </main><script nonce="${nonce}">${client}</script></body></html>`;

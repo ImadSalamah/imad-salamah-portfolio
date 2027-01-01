@@ -10,6 +10,12 @@ The public portfolio, contact form, analytics and private dashboard run on Pages
 4. Create two production secrets. Set `OWNER_ROUTE` to a private lowercase path segment made of letters, digits and hyphens. Set `OWNER_EMAIL` to the address of the only authorized owner. Keep the database binding and owner settings off branch previews.
 5. Redeploy after saving settings. Only publish the build directory. Do not add setup identifiers, deployment settings, passwords or inbox data to the repository.
 
+## Editing and notifications
+
+The Worker creates tables for version history, archived CVs, uploaded media and delivery status alongside the existing content tables. No manual schema changes are needed. Keep D1 attached across releases. Monitor its storage as uploaded files and previous versions accumulate.
+
+On the production portfolio domain, the notification recipient defaults to the public contact address. Other hosts have no recipient unless an operator sets `ALERT_EMAIL` in that environment. Set this to a mailbox you control, then choose **Edit portfolio → Email alerts → Send test email** and confirm FormSubmit's activation email for that origin. Check the destination mailbox for a second test to verify delivery. Test suites mock the mail service. Pausing alerts has no effect on contact storage.
+
 ## First password
 
 Open the configured dashboard path with `?setup=1` in a private browser session you control. The page shows the reference of a secure browser cookie. This reference alone cannot sign you in. Only approve your own browser. Never approve a reference supplied by a visitor.
@@ -29,6 +35,6 @@ Use the normal private path without any query string for subsequent sign-ins. Th
 
 ## Verification
 
-Run `npm ci`, `npm test`, `npm run test:pages` and `npx tsc -p cloudflare/tsconfig.json`. The Pages suite runs locally with a temporary D1 database. It tests first-use approval, ownership checks, expiration, throttling, session revocation, the contact inbox and aggregate counters. Confirm the public page on the production domain, then open the private path to verify the sign-in form.
+Run `npm ci`, `npm test`, `npm run test:pages` and `npx tsc -p cloudflare/tsconfig.json`. The Pages suite runs locally with a temporary D1 database. It tests first-use approval, ownership checks, expiration, throttling, session revocation, the contact inbox, aggregate counters, private previews, media visibility, version restoration and mail delivery handling. Confirm the public page on the production domain, then open the private path to verify the sign-in form.
 
 The [Pages Worker](worker.ts) serves the root, authenticated dashboard and API endpoints. The [build script](../source/build-pages.mjs) copies the public assets and compiles the Worker. Keep certificates outside the public assets, local state and credentials out of the published directory.

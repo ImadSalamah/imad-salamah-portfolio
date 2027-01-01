@@ -10,7 +10,7 @@ function reply(status: number, error?: string) {
 const str = (value: unknown) => typeof value === "string" ? value.trim() : "";
 
 // Only accept same-site writes. There is deliberately no public read endpoint.
-export async function POST(request: Request) {
+export async function POST(request: Request, onSaved?:(id:string)=>void) {
   if (request.headers.get("Sec-Fetch-Site") === "cross-site")
     return reply(403, "Please send your message from the portfolio.");
   if (request.headers.get("Content-Type")?.split(";")[0].trim() !== "application/json")
@@ -53,7 +53,9 @@ export async function POST(request: Request) {
 
   try {
     // Retries for a timed-out submission reuse its UUID.
-    await getDb().insert(messages).values({id, name, email, message}).onConflictDoNothing();
+    const saved=await getDb().insert(messages).values({id, name, email, message})
+      .onConflictDoNothing().returning({id:messages.id});
+    if(saved.length && typeof onSaved==='function')onSaved(id);
     return reply(201);
   } catch {
     return reply(503, "I couldn’t save your message. Please try again or email me directly.");

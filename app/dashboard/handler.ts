@@ -29,7 +29,7 @@ export async function serveDashboard(request: Request, allowed:boolean, db?:D1Da
       ...privateHeaders,
       'Content-Type':'text/html; charset=utf-8',
       'Content-Security-Policy':privateHeaders['Content-Security-Policy'].replace("form-action 'none'", logout ? "form-action 'self'" : "form-action 'none'")+
-        "; img-src 'self'; connect-src 'self'; font-src 'self'; script-src 'nonce-"+nonce+"'; style-src 'nonce-"+nonce+"'"
+        "; img-src 'self' blob:; connect-src 'self'; font-src 'self'; frame-src 'self'; script-src 'self' 'nonce-"+nonce+"'; style-src 'self' 'nonce-"+nonce+"'"
     }});
   } catch {
     return new Response('The dashboard is temporarily unavailable. Please reload in a moment.',{status:503,headers:privateHeaders});

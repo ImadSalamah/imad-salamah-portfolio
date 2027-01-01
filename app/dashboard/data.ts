@@ -1,4 +1,4 @@
-import {skillNames,isProjectKey} from '../content';
+import {skillNames,isProjectKey,isSkillKey} from '../content';
 export const ranges = ['7', '30', '90', 'all'] as const;
 export type Range = (typeof ranges)[number];
 export const pageSize = 10;
@@ -46,8 +46,8 @@ export function summarize(rows: EventRow[], dates: ReturnType<typeof filters>) {
     else if (event==='cv-download') index=2;
     else if (event==='messages') index=3;
     else {
-      if(event.startsWith('skill-')&&Object.hasOwn(skills,event.slice(6))) {
-        skills[event.slice(6)]+=total;
+      if(event.startsWith('skill-')&&isSkillKey(event.slice(6))) {
+        skills[event.slice(6)]=(skills[event.slice(6)]||0)+total;
         continue;
       }
       if(!isProjectKey(event))continue;

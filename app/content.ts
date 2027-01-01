@@ -1,3 +1,4 @@
+import {defaultSkills,skillIcons} from './skills';
 export type Job = {
   id:string; visible:boolean; company:string; role:string; start:string;
   timing:'starting'|'current'|'ending'; end:string; lastDay:string;
@@ -10,7 +11,12 @@ export type Project = {
   live:string; liveLabel:string; code:string;
 };
 export const statuses = ['Open to work','Open to collaboration','Employed','Not available','Hidden'];
+export type Skill = typeof defaultSkills[number];
+export type Certificate = {
+  id:string; visible:boolean; title:string; issuer:string; dates:string; hours:string; note:string; file:string;
+};
 export type Content = {
+  photo:string; skills:Skill[]; certificates:Certificate[];
   status:string; headline:string; lead:string; about:string; jobs:Job[]; projects:Project[];
 };
 export type Published = {version:number;content:Content;cvVersion:number;cvSize:number};
@@ -23,6 +29,12 @@ export const isProjectKey = (s:string) => /^(clinic|retail|nursery|p-[a-f0-9]{16
 const job = {visible:true,after:'',end:'',lastDay:'',description:''};
 const project = {visible:true,result:'',outcome:'',live:'',liveLabel:'',code:''};
 export const defaults:Content = {
+  photo:'original', skills:defaultSkills,
+  certificates:[
+    {id:'asal-qa',title:'QA Engineering Training',issuer:'ASAL Technologies',dates:'Nov – Dec 2025',hours:'315 hours',note:'Practical training in manual testing, browser automation and API testing.',file:'asal-qa',visible:true},
+    {id:'front-end',title:'Front-End Web Development',issuer:'Arab American University',dates:'Oct 2023',hours:'',note:'Responsive layouts with HTML5, CSS3, Bootstrap and JavaScript (ES6).',file:'front-end',visible:true},
+    {id:'javascript',title:'Advanced JavaScript Bootcamp',issuer:'Gaza Sky Geeks',dates:'Aug 6–10, 2023',hours:'30 hours',note:'',file:'javascript',visible:true}
+  ],
   status:'Open to work',headline:'Computer Systems Engineer',
   lead:'I test web apps and APIs. I also built the system my university’s dental clinic uses to track patient care.',
   about:'I’m a computer systems engineer from Jenin, Palestine. I led development of the dental clinic system at Arab American University and stayed on after launch to support the staff.\n\nAt ORAPEX and ASAL Technologies, I learned to turn requirements into test cases, reproduce bugs and test APIs. I used Cypress to automate browser tests and Postman to check API responses.\n\nAt The Giving Movement, I check sales and stock figures against the source data and automate daily and weekly reports for the merchandising team.',
@@ -94,6 +106,20 @@ function visible(input:unknown) {
   if(typeof input!=='boolean')return invalid('Invalid visibility.');
   return input;
 }
+export const isSkillKey=(id:string)=>Object.hasOwn(skillNames,id)||/^s-[a-f0-9]{16}$/.test(id);
+export const uploaded=(id:string)=>/^[0-9a-f]{32}\.(?:webp|png|jpg|pdf)$/.test(id);
+export function filesOf(content:Content,visibleOnly=false){
+  return [...new Set([content.photo,...content.certificates.filter(c=>!visibleOnly||c.visible).map(c=>c.file)].filter(uploaded))];
+}
+export function filePath(id:string){
+  return uploaded(id)?'/media/'+id:id==='original'?'profile/imad-salamah.jpg':'certificates/'+id+'.png';
+}
+function fileRef(v:unknown,photo=false){
+  const id=field(v,'file',42);
+  if(!id || (photo?id==='original':['asal-qa','front-end','javascript'].includes(id)))return id;
+  if(!uploaded(id)||(photo&&id.endsWith('.pdf')))invalid('Choose a supported file.');
+  return id;
+}
 export function validateContent(value:unknown):Content {
   const raw=record(value);
   const status=field(raw.status,'availability',32,true);
@@ -129,6 +155,28 @@ export function validateContent(value:unknown):Content {
       result:field(p.result,'result',20),outcome:field(p.outcome,'outcome',300),
       live:link(p.live),liveLabel:field(p.liveLabel,'link text',32),code:link(p.code)};
   });
-  return {status,headline:field(raw.headline,'headline',64,true),lead:field(raw.lead,'intro',300,true),
+  // Existing publications predate the media and skill fields.
+  const rawSkills=raw.skills===undefined?defaults.skills:raw.skills;
+  const rawCerts=raw.certificates===undefined?defaults.certificates:raw.certificates;
+  if(!Array.isArray(rawSkills)||!Array.isArray(rawCerts)||rawSkills.length>36||rawCerts.length>40)
+    return invalid('Use up to 36 skills and 40 certificates.');
+  const skillIds=new Set<string>(),certIds=new Set<string>();
+  const skills=rawSkills.map((item:unknown):Skill=>{
+    const s=record(item),id=field(s.id,'skill ID',20,true),icon=field(s.icon,'icon',24,true);
+    if(!isSkillKey(id)||skillIds.has(id)||!Object.hasOwn(skillIcons,icon))invalid('Choose a valid skill and icon.');
+    skillIds.add(id);
+    return {id,name:field(s.name,'skill name',24,true),icon,use:field(s.use,'skill area',70),
+      note:field(s.note,'skill explanation',650),visible:visible(s.visible)};
+  });
+  const certificates=rawCerts.map((item:unknown):Certificate=>{
+    const c=record(item),id=field(c.id,'certificate ID',20,true);
+    if(!/^(asal-qa|front-end|javascript|c-[a-f0-9]{16})$/.test(id)||certIds.has(id))invalid('Invalid or duplicate certificate.');
+    certIds.add(id);
+    return {id,title:field(c.title,'course title',125,true),issuer:field(c.issuer,'issuer',100,true),
+      dates:field(c.dates,'course dates',45),hours:field(c.hours,'duration',40),note:field(c.note,'course details',600),
+      file:fileRef(c.file),visible:visible(c.visible)};
+  });
+  const photo=raw.photo===undefined?defaults.photo:fileRef(raw.photo,true);
+  return {photo,skills,certificates,status,headline:field(raw.headline,'headline',64,true),lead:field(raw.lead,'intro',300,true),
     about:field(raw.about,'About me',2400,true),jobs,projects};
 }

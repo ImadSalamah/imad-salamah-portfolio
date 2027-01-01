@@ -68,6 +68,19 @@ window.addEventListener('storage', e => {
   if (e.key === 'imad-theme') applyTheme(e.newValue);
 });
 
+const privatePreview = document.documentElement.hasAttribute('data-preview');
+if(privatePreview){
+  document.addEventListener('click',event=>{
+    const link=event.target.closest('a');
+    if(!link)return;
+    const href=link.getAttribute('href');
+    if(href?.startsWith('#')){
+      event.preventDefault();
+      document.getElementById(href.slice(1))?.scrollIntoView();
+    }else if(!link.matches('.original, .credential[href^="/media/"]'))event.preventDefault();
+  },true);
+  for(const el of document.querySelectorAll('#contact-form button,.copy-project'))el.disabled=true;
+}
 const staticPreview = document.documentElement.dataset.static === 'true';
 const form = $('#contact-form');
 const submit = form.querySelector('.send');
@@ -80,7 +93,7 @@ form.addEventListener('input', event => {
 });
 form.addEventListener('submit', async event => {
   event.preventDefault();
-  if (submit.disabled) return;
+  if (privatePreview || submit.disabled) return;
   for (const el of form.querySelectorAll('[required]')) {
     if (!el.value.trim()) el.setCustomValidity(el.type === 'textarea' ? 'Please enter a message.' : 'Please enter your name.');
     if (el.type === 'email' && !/^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/.test(el.value.trim()))
@@ -126,7 +139,7 @@ form.addEventListener('submit', async event => {
 });
 
 // First-party totals only. Never send a visitor ID, URL, referrer or form data.
-if (!staticPreview && navigator.doNotTrack !== '1' && !navigator.globalPrivacyControl) {
+if (!privatePreview && !staticPreview && navigator.doNotTrack !== '1' && !navigator.globalPrivacyControl) {
   const count = event => {
     fetch('/api/activity', {
       method:'POST', referrerPolicy:'no-referrer',

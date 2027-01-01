@@ -8,7 +8,13 @@ const origin='https://portfolio.test',owner='owner@example.org',route='/test-con
 const script=readFileSync('cloudflare-dist/_worker.js','utf8');
 const opts={outboundService:()=>{throw Error('Unexpected external request')},modules:true,script,
   compatibilityDate:'2026-05-12',serviceBindings:{ASSETS:()=>new Response('Missing',{status:404})}};
-const mf=new Miniflare({...opts,d1Databases:['DB'],bindings:{OWNER_ROUTE:route,OWNER_EMAIL:owner}});
+const sent=[];
+let reply={success:'true'};
+const mf=new Miniflare({...opts,d1Databases:['DB'],bindings:{OWNER_ROUTE:route,OWNER_EMAIL:owner,ALERT_EMAIL:owner},
+  outboundService:async request=>{
+    sent.push({url:request.url,referer:request.headers.get('referer'),body:await request.text()});
+    return Response.json(reply);
+  }});
 const post=(url,body={},headers={})=>mf.dispatchFetch(origin+url,{method:'POST',headers:{
   Origin:origin,'Content-Type':'application/json','Sec-Fetch-Site':'same-origin',...headers
 },body:JSON.stringify(body),redirect:'manual'});
@@ -191,6 +197,117 @@ try{
   assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM contact_messages').first()).n,1);
   assert.equal((await (await get('/')).text()).split('href="profile/Imad_Salamah_CV.pdf?v=2"').length,3);
   console.log('Editor authorization, content updates and removals, concurrent revisions, PDF replacement and skill ranking passed.');
+  // A draft is private and can only reference valid owner uploads. Test
+  // rollback across both the old multi-part PDF and the new staged media.
+  const call=(kind,value={},v=3,extra={})=>post(route+'?change='+kind,value,{...headers,'X-Portfolio-Revision':String(v),...extra});
+  const media=(body,type,extra={})=>mf.dispatchFetch(origin+route+'?change=media',{method:'POST',headers:{
+    ...headers,Origin:origin,'Content-Type':type,'Sec-Fetch-Site':'same-origin','X-Portfolio-Revision':'3',...extra
+  },body});
+  for(const name of ['preview','history','restore','alerts&action=status']){
+    assert.equal((await call(name,{},3,{Cookie:''})).status,404);
+    assert.equal((await call(name,{},3,{Origin:'https://different.example'})).status,404);
+  }
+  const versions=async(before=0)=>(await call('history',{before})).json();
+  const start=await versions();
+  assert.equal(start.items.length,5);
+  assert.equal(start.items[0].cvVersion,1);
+  assert.equal(start.items.at(-1).version,0);
+  assert.equal(start.more,false);
+  const archived=route+'?archive='+start.items[0].id;
+  assert.match(await (await get(archived)).text(),/Owner sign-in/);
+  assert.deepEqual(Buffer.from(await (await get(archived,headers)).arrayBuffer()),sample);
+  const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+yClMAAAAASUVORK5CYII=','base64');
+  assert.equal((await media(png,'image/png',{Cookie:''})).status,404);
+  assert.equal((await media(png,'application/pdf')).status,400);
+  assert.equal((await media('<svg></svg>','image/svg+xml')).status,400);
+  const portrait=(await (await media(png,'image/png')).json()).file;
+  const certificate=(await (await media(next,'application/pdf')).json()).file;
+  assert.match(portrait,/^[a-f0-9]{32}\.png$/);
+  const photoURL='/media/'+portrait, certURL='/media/'+certificate;
+  assert.equal((await get(photoURL)).status,404);
+  assert.equal((await get(certURL)).status,404);
+  assert.deepEqual(Buffer.from(await (await get(photoURL,headers)).arrayBuffer()),png);
+  const custom=structuredClone(original.content);
+  const newSkill='s-0123456789abcdef';
+  custom.photo=portrait;
+  custom.skills[0].visible=false;
+  custom.skills.unshift({id:newSkill,name:'New tool',icon:'network',note:'Some <b>markup</b>',use:'Example',visible:true});
+  custom.certificates=[{...custom.certificates[0],id:'c-0123456789abcdef',title:'Private sample',file:certificate}];
+  assert.equal((await write({...custom,photo:certificate},3)).status,400);
+  assert.equal((await write({...custom,photo:'a'.repeat(32)+'.jpg'},3)).status,409);
+  assert.equal((await write({...custom,skills:[{...custom.skills[0],icon:'invalid'}]},3)).status,400);
+  assert.equal((await write({...custom,certificates:[{...custom.certificates[0],file:'../../no.png'}]},3)).status,400);
+  const preview=await call('preview',custom);
+  assert.match(preview.headers.get('cache-control'),/no-store/);
+  const draft=(await preview.json()).html;
+  assert.match(draft,/data-preview="true"/);
+  assert.match(draft,/Some &lt;b&gt;markup&lt;\/b&gt;/);
+  assert.ok(draft.includes('Private sample')&&draft.includes(certURL)&&draft.includes(photoURL));
+  assert.doesNotMatch(draft,/data-skill="cypress"|>Dashboard<\/a>/);
+  assert.doesNotMatch(await (await get('/')).text(),/Private sample|New tool/);
+  assert.deepEqual(await versions(),start);
+  assert.equal((await write(custom,3)).status,200);
+  assert.equal((await tap('skill-'+newSkill)).status,204);
+  assert.equal((await tap('skill-cypress')).status,400);
+  assert.match(await (await get(route,headers)).text(),/New tool<\/span><strong>1/);
+  assert.deepEqual(Buffer.from(await (await get(photoURL)).arrayBuffer()),png);
+  assert.deepEqual(Buffer.from(await (await get(certURL)).arrayBuffer()),next);
+  const target={historyId:start.items[0].id,cvVersion:2};
+  assert.equal((await call('restore',target,3)).status,409);
+  assert.equal((await call('restore',{...target,cvVersion:1},4)).status,409);
+  assert.equal((await versions()).items.length,6);
+  assert.equal((await call('restore',target,4)).status,200);
+  assert.deepEqual(Buffer.from(await (await get(pdfURL)).arrayBuffer()),sample);
+  assert.equal((await get(certURL)).status,404);
+  assert.equal((await get(photoURL)).status,404);
+  assert.equal((await get(photoURL,headers)).status,200);
+  const prior=(await versions()).items[0];
+  assert.equal(prior.reason,'Restore #'+target.historyId);
+  assert.match((await (await call('preview',{historyId:prior.id})).json()).html,/Private sample/);
+  assert.equal((await call('restore',{historyId:start.items.at(-1).id,cvVersion:3},5)).status,200);
+  assert.equal((await snapshot()).cvSize,0);
+  assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM portfolio_cv').first()).n,0);
+  assert.equal((await call('restore',{historyId:prior.id,cvVersion:4},6)).status,200);
+  assert.deepEqual(Buffer.from(await (await get(pdfURL)).arrayBuffer()),next);
+  assert.equal((await get(certURL)).status,200);
+  assert.equal((await get(photoURL)).status,200);
+  assert.equal((await write({...custom,certificates:[{...custom.certificates[0],visible:false}]},7)).status,200);
+  assert.equal((await get(certURL)).status,404);
+  assert.doesNotMatch(await (await get('/')).text(),/id="training"|Private sample/);
+  for(let v=8;v<20;v++)assert.equal((await write(original.content,v)).status,200);
+  const page=await versions();
+  assert.equal(page.items.length,20);
+  assert.equal(page.more,true);
+  const rest=await versions(page.items.at(-1).id);
+  assert.equal(rest.items.at(-1).id,start.items.at(-1).id);
+  assert.equal(rest.more,false);
+  console.log('Private previews, skill edits, protected media, history pagination and reversible restores passed.');
+
+  // The mock handles all mail requests. A visitor never has to wait for it.
+  const alerts=async action=>(await call('alerts&action='+action)).json();
+  const state=await alerts('status');
+  assert.equal(state.enabled,true);
+  assert.match(state.last,/Accepted/);
+  assert.equal(sent.length,1);
+  assert.equal(sent[0].url,'https://formsubmit.co/ajax/'+owner);
+  assert.equal(sent[0].referer,origin+'/');
+  for(const value of [test.id,test.name,test.email,test.message,route])assert.ok(!sent[0].body.includes(value));
+  assert.equal((await alerts('pause')).enabled,false);
+  assert.equal((await post('/api/contact',{...test,id:randomUUID()})).status,201);
+  await new Promise(resolve=>setTimeout(resolve,45));
+  assert.equal(sent.length,1);
+  assert.equal((await alerts('enable')).enabled,true);
+  reply={success:'false',message:'This form needs Activation.'};
+  assert.match((await alerts('test')).last,/activate alerts/);
+  reply={success:false};
+  assert.match((await alerts('test')).last,/not confirmed/);
+  const finalMessage={...test,id:randomUUID()};
+  assert.equal((await post('/api/contact',finalMessage)).status,201);
+  assert.equal((await post('/api/contact',finalMessage)).status,201);
+  for(let i=0;i<40&&sent.length<4;i++)await new Promise(resolve=>setTimeout(resolve,20));
+  assert.equal(sent.length,4);
+  assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM contact_messages').first()).n,3);
+  console.log('Owner alert privacy, activation, pausing, duplicate prevention and handling mail failure passed.');
   await db.prepare('UPDATE owner_sessions SET expires=0').run();
   assert.equal((await write(doc,3)).status,404);
   // An expired session must be refused before the body is processed.

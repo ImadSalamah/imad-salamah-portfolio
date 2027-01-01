@@ -1,7 +1,7 @@
 // Native buttons keep the tool names available on touch and with a keyboard.
 export function initSkills() {
   const board = document.querySelector('.keypad');
-  const keys = Array.from(board.querySelectorAll('.skill-key'));
+  const keys = Array.from(board?.querySelectorAll('.skill-key')||[]);
   const note = document.querySelector('#skill-note');
   const timeline = document.querySelector('.timeline');
   const entries = Array.from(timeline?.children||[]);
@@ -47,7 +47,7 @@ export function initSkills() {
       change.target.classList.add('arrived');
     }
   }, {threshold:.08});
-  for (const item of [board,...entries,...document.querySelectorAll('.degree,.courses li,.portrait,.bio')]) {
+  for (const item of [board,...entries,...document.querySelectorAll('.degree,.courses li,.portrait,.bio')].filter(Boolean)) {
     observer.observe(item);
   }
 }

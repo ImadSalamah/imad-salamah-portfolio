@@ -118,7 +118,7 @@ form.addEventListener('submit',async e=>{
     if(result.status===204){
       form.reset();
       const editor=!first && location.search==='?edit=1';
-      const section=['#profile','#jobs','#projects','#cv'].includes(location.hash)?location.hash:'';
+      const section=['#profile','#jobs','#projects','#cv','#skills','#certificates','#history','#alerts'].includes(location.hash)?location.hash:'';
       location.replace(location.pathname+(editor?'?edit=1'+section:''));
       return;
     }

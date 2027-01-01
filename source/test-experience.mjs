@@ -1,5 +1,6 @@
 import { strict as assert } from 'node:assert';
 import { readFileSync } from 'node:fs';
+import { defaults,validateContent } from '../app/content.ts';
 import { renderExperience } from '../app/experience.ts';
 
 const template = readFileSync('app/portfolio.html', 'utf8');
@@ -31,3 +32,13 @@ for(const page of [lastEvening,nextMorning,monthEnd,followingMonth]){
   assert.ok(page.indexOf('Palestinian Land Authority') < page.indexOf('<strong>The Giving Movement'));
 }
 console.log('Verified experience dates, employer order and report descriptions across both Hebron midnights.');
+
+const {skills,certificates,photo,...legacy}=defaults;
+const migrated=validateContent(legacy);
+assert.deepEqual(migrated.skills,skills);
+assert.deepEqual(migrated.certificates,certificates);
+assert.equal(migrated.photo,photo);
+const empty=renderExperience(template,new Date(),{...defaults,skills:[],certificates:[],photo:''});
+assert.doesNotMatch(empty,/id="skills"|href="#skills"|id="training"|href="#training"|class="portrait"|__(SKILLS|TRAINING|PORTRAIT)__/);
+assert.match(empty,/id="education"/);
+console.log('Verified existing publications and empty profile, skill and training sections.');
