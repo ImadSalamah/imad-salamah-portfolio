@@ -139,3 +139,16 @@ footer{margin-top:2.8rem;padding:1.35rem 0 2rem;border-top:1px solid var(--line)
 }
 
 .sign-out{color:var(--accent);font:500 .94rem Inter,Arial,sans-serif;min-height:44px;padding-inline:.4rem}.sign-out:hover{text-decoration:underline;text-underline-offset:.25rem}
+
+.dash-nav{display:flex;gap:1.7rem;border-bottom:1px solid var(--line)}
+.dash-nav a{padding:1rem 0;color:var(--mute);font-size:.96rem;font-weight:530;border-bottom:2px solid transparent}
+.dash-nav a[aria-current]{color:var(--fg);border-color:var(--orange)}
+.dash-nav a:hover{color:var(--accent)}
+.breakdown ul{grid-template-rows:none;align-content:start;max-height:23rem;overflow:auto}
+.breakdown li>div{min-width:0;overflow-wrap:anywhere}
+.ranking{padding:var(--inset);margin-top:1.25rem}
+.ranking ol{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0;gap:1.2rem 2.35rem;margin:1.45rem 0 0}
+.ranking .reason{margin:1.15rem 0 0;max-width:none}
+.ranking li{font-size:.95rem}
+.ranking strong{font-family:DM,monospace;font-weight:400}
+@media(max-width:730px){.ranking ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem}.ranking li{font-size:.89rem}}

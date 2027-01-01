@@ -7,15 +7,16 @@ export const projectAt=(t,n)=>clamp(Math.round(t),0,n-1);
 
 export function initMotion(){
   const work=$('#work'), panels=$('.panels');
+  if(!work)return;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const small=matchMedia('(max-width: 760px)');
   const economical=Boolean(navigator.connection?.saveData);
   const entries=[...document.querySelectorAll('.project')].map((article,n)=>{
     const figure=article.querySelector('.stage');
-    const key=article.dataset.reel;
+    const key=article.dataset.art||article.dataset.reel;
     const stop=article.querySelector('.stop');
     stop.style.setProperty('--n',n);
-    return {article,key,figure,stop,info:article.querySelector('.project-info'),draw:mountReel(figure,key),link:document.querySelector('.selector a[href="#'+stop.id+'"]')};
+    return {article,key,figure,stop,info:article.querySelector('.project-info'),draw:key==='console'?()=>{}:mountReel(figure,key),link:document.querySelector('.selector a[href="#'+stop.id+'"]')};
   });
   work.style.setProperty('--count',entries.length);
   let pinned=false,current=-1,frame=0,last=-1000,span=1,offset=0;
@@ -24,7 +25,13 @@ export function initMotion(){
     if(index===current)return;
     current=index;
     entries.forEach(({article,link},i)=>{
-      if(i===current)link.setAttribute('aria-current','true');
+      if(i===current){
+        link.setAttribute('aria-current','true');
+        const bar=link.parentElement;
+        const offset=link.getBoundingClientRect().left-bar.getBoundingClientRect().left;
+        if(offset<0||offset+link.offsetWidth>bar.clientWidth)
+          bar.scrollLeft+=offset-(bar.clientWidth-link.offsetWidth)/2;
+      }
       else link.removeAttribute('aria-current');
       if(pinned){
         article.classList.toggle('active',current===i);
@@ -101,7 +108,7 @@ export function initMotion(){
     }
     $('.track i').style.transform='translateX('+(t*100)+'%)';
     if(!economical)entries.forEach(({key},i)=>{
-      if(i!==at&&Math.abs(t-i)<.85)warmReel(key);
+      if(key!=='console'&&i!==at&&Math.abs(t-i)<.85)warmReel(key);
     });
     if(!velocityFrame)easeTurn(latest);
   }
@@ -110,7 +117,7 @@ export function initMotion(){
     const rect=work.getBoundingClientRect();
     if(rect.top<=innerHeight+160&&rect.bottom>=-100){
       if(pinned){
-        if(!economical&&rect.top<=innerHeight*.62)warmReel('clinic');
+        if(!economical&&rect.top<=innerHeight*.62&&entries[0].key!=='console')warmReel(entries[0].key);
         projectPose(clamp((-rect.top-offset)/span,0,entries.length-1));
       } else {
         const y=innerHeight*.47;

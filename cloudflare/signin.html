@@ -48,7 +48,7 @@ code{display:block;font:14px/1.6 ui-monospace,monospace;word-break:break-all;mar
 <p class="pending">This browser needs approval in Cloudflare before you can set a password.</p>
 <div class="pending"><small>Browser reference</small><code id="device-ref">__DEVICE_ID__</code><a href="?setup=1">Check approval</a></div>
 <p class="first">Use this password with your email to sign in on any device.</p>
-<p class="returning">Sign in to see your visits and messages.</p>
+<p class="returning">Sign in to edit your portfolio and see your visits and messages.</p>
 <form method="post" id="login">
 <label for="email">Email</label>
 <input id="email" name="email" type="email" required autocapitalize="none" spellcheck="false" maxlength="254" autocomplete="username" __OWNER__>
@@ -116,7 +116,11 @@ form.addEventListener('submit',async e=>{
       headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)
     });
     if(result.status===204){
-      form.reset();location.replace(location.pathname);return;
+      form.reset();
+      const editor=!first && location.search==='?edit=1';
+      const section=['#profile','#jobs','#projects','#cv'].includes(location.hash)?location.hash:'';
+      location.replace(location.pathname+(editor?'?edit=1'+section:''));
+      return;
     }
     statusLine.textContent=result.status===429?'Too many attempts. Try again in 10 minutes.':
       result.status===403?'This setup window expired or was already used. Reload the page.':

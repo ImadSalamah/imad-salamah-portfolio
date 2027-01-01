@@ -4,7 +4,7 @@ export function initSkills() {
   const keys = Array.from(board.querySelectorAll('.skill-key'));
   const note = document.querySelector('#skill-note');
   const timeline = document.querySelector('.timeline');
-  const entries = Array.from(timeline.children);
+  const entries = Array.from(timeline?.children||[]);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
   for (const key of keys) {
@@ -22,6 +22,7 @@ export function initSkills() {
   let pending = 0;
   function highlight() {
     pending = 0;
+    if(!entries.length)return;
     const rail = timeline.getBoundingClientRect();
     if (rail.bottom < 0 || rail.top > innerHeight) return;
     const positions = entries.map(item => item.getBoundingClientRect().top + 10);
@@ -35,7 +36,7 @@ export function initSkills() {
   addEventListener('scroll', schedule, { passive:true });
   addEventListener('resize', schedule, { passive:true });
   reduced.addEventListener('change',schedule);
-  for (const details of timeline.querySelectorAll('details')) details.addEventListener('toggle',schedule);
+  for (const details of timeline?.querySelectorAll('details')||[]) details.addEventListener('toggle',schedule);
   document.fonts.ready.then(schedule);
   highlight();
   if (reduced.matches || !('IntersectionObserver' in window)) return;

@@ -142,5 +142,8 @@ if (!staticPreview && navigator.doNotTrack !== '1' && !navigator.globalPrivacyCo
       if (dialog.open) count(dialog.id.replace('-case',''));
     }).observe(dialog, {attributes:true,attributeFilter:['open']});
   }
+  for(const key of document.querySelectorAll('.skill-key[data-skill]')) {
+    key.addEventListener('click',()=>count('skill-'+key.dataset.skill));
+  }
   $('.download').addEventListener('click',()=>count('cv-download'));
 }

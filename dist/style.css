@@ -539,3 +539,17 @@ dialog.case[open]{display:flex;flex-direction:column;overflow:hidden}
 
 .colophon .owner-link{padding:.45rem .85rem;border:1px solid currentColor;border-radius:2rem}
 @media(max-width:520px){.owner-link{order:3;margin:1rem auto 0}.colophon:has(.owner-link){display:grid;grid-template-columns:auto auto}.colophon .owner-link{grid-column:1/-1}.colophon a:last-child{justify-self:end}}
+
+/* Editor-controlled copy, visibility and project counts. */
+.status.quiet i{background:var(--quiet);box-shadow:none}
+.end-hero .status{white-space:normal;line-height:1.35}
+.status i{flex:none}
+.work-header h2{flex:none}
+.selector{min-width:0;max-width:100%;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--border) transparent;padding-bottom:.22rem}
+.selector a{white-space:nowrap;flex-shrink:0}
+.project-info,.case-head>div,.timeline li,.bio,.eyebrow,.lead,.case-body{overflow-wrap:anywhere;min-width:0}
+.case-result{flex-wrap:wrap}
+.case-result strong{max-width:100%;white-space:normal}
+.background:has(>#skills:only-child){grid-template-columns:minmax(0,36rem);justify-content:center}
+@media(max-width:760px){.selector{max-width:100%}.status{max-width:41vw}.end-hero:has(.status:empty){display:flex;justify-content:flex-end}}
+@media(max-width:430px){.end-hero:has(.status.long) .place time,.end-hero:has(.status.long) .sep{display:none}}

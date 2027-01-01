@@ -37,7 +37,7 @@ const worker=text(options.outfile);
 if(/oai-authenticated-user|__DASHBOARD_SEGMENT__|\.openai\/hosting|appgprj_/.test(worker)) throw new Error('Unexpected deployment-specific dependency');
 // Static assets are handled by the Pages CDN, including the WebP sequences.
 writeFileSync(out+'/_routes.json',JSON.stringify({version:1,include:['/*'],exclude:[
- '/motion/*','/keys/*','/profile/*','/certificates/*','/fonts/*','/licences/*',
+ '/motion/*','/keys/*','/profile/imad-salamah.jpg','/profile/imad-salamah-preview.jpg','/certificates/*','/fonts/*','/licences/*',
  ...readdirSync(out).filter(s=>['.svg','.css','.js'].includes(extname(s))&&!s.startsWith('_')).map(s=>'/'+s)
 ]},null,2));
 writeFileSync(out+'/_headers','/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n');

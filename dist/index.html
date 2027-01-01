@@ -98,47 +98,37 @@
         <h2 id="work-title">Selected work<span>.</span></h2>
         <nav aria-label="Select a project" class="selector"><a href="#clinic" aria-current="true">Clinic</a><a href="#retail">Retail</a><a href="#nursery">Nursery</a></nav>
       </div>
-      <div class="panels">
-        <article class="project active" data-reel="clinic" aria-labelledby="clinic-name">
-          <div id="clinic" class="stop" aria-hidden="true"></div>
-          <figure class="stage">
-            <img src="motion/clinic.webp" alt="A porcelain molar on a graphite key with an orange orbit." width="1000" height="1000" loading="lazy" draggable="false">
-            <canvas class="angle" width="510" height="510" aria-hidden="true"></canvas>
-          </figure>
-          <div class="project-info">
-            <h3 id="clinic-name">Dental Clinic System</h3>
-            <p class="summary">At Arab American University, I led development of an app that brings patient records, dental charts and treatment history together.</p>
-            <p class="stack">Flutter · JavaScript · Oracle</p>
-            <button class="btn project-open" type="button" data-dialog="clinic-case" aria-label="View Dental Clinic System case study">View case study<svg aria-hidden="true"><use href="#plus"/></svg></button>
-          </div>
-        </article>
-        <article class="project" data-reel="retail" aria-labelledby="retail-name">
-          <div id="retail" class="stop" aria-hidden="true"></div>
-          <figure class="stage">
-            <img src="motion/retail.webp" alt="A small metal and orange bar chart on a graphite key." width="1000" height="1000" loading="lazy" draggable="false">
-            <canvas class="angle" width="510" height="510" aria-hidden="true"></canvas>
-          </figure>
-          <div class="project-info">
-            <h3 id="retail-name">Retail Reporting</h3>
-            <p class="summary">I automated The Giving Movement’s weekly trade report so the team can compare sales, targets and stock in one place.</p>
-            <p class="stack">Google Apps Script · Sheets · Tableau</p>
-            <button class="btn project-open" type="button" data-dialog="retail-case" aria-label="View Retail Reporting case study">View case study<svg aria-hidden="true"><use href="#plus"/></svg></button>
-          </div>
-        </article>
-        <article class="project" data-reel="nursery" aria-labelledby="nursery-name">
-          <div id="nursery" class="stop" aria-hidden="true"></div>
-          <figure class="stage">
-            <img src="motion/nursery.webp" alt="A flowering jasmine plant in an orange pot on a graphite key." width="1000" height="1000" loading="lazy" draggable="false">
-            <canvas class="angle" width="510" height="510" aria-hidden="true"></canvas>
-          </figure>
-          <div class="project-info">
-            <h3 id="nursery-name">Yasmeen <span class="keep">Al-Sham</span> Nursery</h3>
-            <p class="summary">Customers at this nursery in Aqqaba order on WhatsApp. I built an Arabic shop that turns their cart into a single message.</p>
-            <p class="stack">JavaScript · Cloudflare Workers · D1</p>
-            <button class="btn project-open" type="button" data-dialog="nursery-case" aria-label="View Yasmeen Al-Sham Nursery case study">View case study<svg aria-hidden="true"><use href="#plus"/></svg></button>
-          </div>
-        </article>
-      </div>
+      <div class="panels"><article class="project active" data-reel="clinic" data-art="clinic" aria-labelledby="clinic-name">
+    <div id="clinic" class="stop" aria-hidden="true"></div>
+    <figure class="stage"><img src="motion/clinic.webp" alt="A porcelain molar on a graphite key with an orange orbit." width="1000" height="1000" loading="lazy" draggable="false">
+      <canvas class="angle" width="510" height="510" aria-hidden="true"></canvas>
+    </figure>
+    <div class="project-info">
+      <h3 id="clinic-name" dir="auto">Dental Clinic System</h3>
+      <p class="summary" dir="auto">At Arab American University, I led development of an app that brings patient records, dental charts and treatment history together.</p>
+      <p class="stack">Flutter · JavaScript · Oracle</p>
+      <button class="btn project-open" type="button" data-dialog="clinic-case" aria-label="View Dental Clinic System case study">View case study<svg aria-hidden="true"><use href="#plus"/></svg></button>
+    </div></article><article class="project" data-reel="retail" data-art="retail" aria-labelledby="retail-name">
+    <div id="retail" class="stop" aria-hidden="true"></div>
+    <figure class="stage"><img src="motion/retail.webp" alt="A small metal and orange bar chart on a graphite key." width="1000" height="1000" loading="lazy" draggable="false">
+      <canvas class="angle" width="510" height="510" aria-hidden="true"></canvas>
+    </figure>
+    <div class="project-info">
+      <h3 id="retail-name" dir="auto">Retail Reporting</h3>
+      <p class="summary" dir="auto">I automated daily and weekly trade reports so the merchandising team could compare sales, targets and stock across stores and online.</p>
+      <p class="stack">Google Apps Script · Sheets · Tableau</p>
+      <button class="btn project-open" type="button" data-dialog="retail-case" aria-label="View Retail Reporting case study">View case study<svg aria-hidden="true"><use href="#plus"/></svg></button>
+    </div></article><article class="project" data-reel="nursery" data-art="nursery" aria-labelledby="nursery-name">
+    <div id="nursery" class="stop" aria-hidden="true"></div>
+    <figure class="stage"><img src="motion/nursery.webp" alt="A flowering jasmine plant in an orange pot on a graphite key." width="1000" height="1000" loading="lazy" draggable="false">
+      <canvas class="angle" width="510" height="510" aria-hidden="true"></canvas>
+    </figure>
+    <div class="project-info">
+      <h3 id="nursery-name" dir="auto">Yasmeen <span class="keep">Al-Sham</span> Nursery</h3>
+      <p class="summary" dir="auto">Customers at this nursery in Aqqaba order on WhatsApp. I built an Arabic shop that turns their cart into a single message.</p>
+      <p class="stack">JavaScript · Cloudflare Workers · D1</p>
+      <button class="btn project-open" type="button" data-dialog="nursery-case" aria-label="View Yasmeen Al-Sham Nursery case study">View case study<svg aria-hidden="true"><use href="#plus"/></svg></button>
+    </div></article></div>
       <div class="track" aria-hidden="true"><i></i></div>
     </div>
   </section>
@@ -149,8 +139,7 @@
       </figure>
       <div class="bio">
         <h2 id="about-title">About me<span>.</span></h2>
-        <p>I’m from Jenin, Palestine. When the dental clinic at Arab American University started using the app I helped build, I stayed on part-time to support the staff.</p>
-        <p>My QA training taught me to ask what happens when a step goes wrong. At The Giving Movement, I check sales and stock reports against the original data to catch errors before the team uses them.</p>
+        <p dir="auto">I’m a computer systems engineer from Jenin, Palestine. I led development of the dental clinic system at Arab American University and stayed on after launch to support the staff.</p><p dir="auto">At ORAPEX and ASAL Technologies, I learned to turn requirements into test cases, reproduce bugs and test APIs. I used Cypress to automate browser tests and Postman to check API responses.</p><p dir="auto">At The Giving Movement, I check sales and stock figures against the source data and automate daily and weekly reports for the merchandising team.</p>
         <div class="bio-links">
           <a href="profile/Imad_Salamah_CV.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#document"/></svg>View CV</a>
           <a href="https://github.com/ImadSalamah" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
@@ -161,79 +150,45 @@
     <div class="background wrap two">
       <section class="experience" id="experience" aria-labelledby="experience-title">
         <h2 id="experience-title">Experience<span>.</span></h2>
-        <ol class="timeline">
-          <li class="position">
-            <span class="job-date">Starting <time datetime="2027-01">Jan 2027</time></span>
-            <strong>Palestinian Land Authority (PLA)</strong>
-            <span class="role">Computer Engineer</span>
-          </li>
-          <li>
-            <details open>
-              <summary><span class="job-date">Oct 2026 – Present</span><strong>The Giving Movement</strong>
-                <span class="role">Merchandising AI Intern</span><span class="disclosure" aria-hidden="true"></span></summary>
-              <p>I automate weekly reporting in Google Sheets so the team can compare sales, targets and inventory across stores and online.</p>
-            </details>
-          </li>
-          <li>
-            <details>
-              <summary><span class="job-date">Dec 2025 – Apr 2026</span><strong>Arab American University</strong>
-                <span class="role">Software Engineer, part-time</span><span class="disclosure" aria-hidden="true"></span></summary>
-              <p>I kept the dental clinic system running on university servers and helped staff resolve issues.</p>
-            </details>
-          </li>
-          <li>
-            <details>
-              <summary><span class="job-date">Nov 2025 – Jan 2026</span><strong>ASAL Technologies</strong>
-                <span class="role">QA Engineering Trainee</span><span class="disclosure" aria-hidden="true"></span></summary>
-              <p>I turned requirements into test plans, automated browser checks in Cypress and tested APIs using Postman and Pytest.</p>
-            </details>
-          </li>
-          <li>
-            <details>
-              <summary><span class="job-date">Aug – Dec 2025</span><strong>ORAPEX</strong>
-                <span class="role">Manual QA Trainee</span><span class="disclosure" aria-hidden="true"></span></summary>
-              <p>I wrote manual test cases and documented what I expected, what actually happened and how to reproduce each bug.</p>
-            </details>
-          </li>
-        </ol>
+        <ol class="timeline"><li class="position"><span class="job-date">Starting <time datetime="2027-01">Jan 2027</time></span><strong>Palestinian Land Authority (PLA)</strong> <span class="role">Computer Engineer</span></li><li><details open><summary><span class="job-date"><time datetime="2026-10">Oct 2026</time> – Present</span><strong>The Giving Movement</strong> <span class="role">Merchandising AI Intern</span><span class="disclosure" aria-hidden="true"></span></summary><p dir="auto">I automate weekly reporting and daily sales updates in Google Sheets using Apps Script. I also build Tableau reports to track sales, stock and sell-through by store and product.</p></details></li><li><details><summary><span class="job-date"><time datetime="2025-12">Dec 2025</time> – <time datetime="2026-04">Apr 2026</time></span><strong>Arab American University</strong> <span class="role">Software Engineer, part-time</span><span class="disclosure" aria-hidden="true"></span></summary><p dir="auto">I kept the dental clinic system running on university servers and helped staff resolve issues.</p></details></li><li><details><summary><span class="job-date"><time datetime="2025-11">Nov 2025</time> – <time datetime="2026-01">Jan 2026</time></span><strong>ASAL Technologies</strong> <span class="role">QA Engineering Trainee</span><span class="disclosure" aria-hidden="true"></span></summary><p dir="auto">I turned requirements into test plans, automated browser checks in Cypress and tested APIs using Postman and Pytest.</p></details></li><li><details><summary><span class="job-date"><time datetime="2025-08">Aug 2025</time> – <time datetime="2025-12">Dec 2025</time></span><strong>ORAPEX</strong> <span class="role">Manual QA Trainee</span><span class="disclosure" aria-hidden="true"></span></summary><p dir="auto">I wrote manual test cases and documented what I expected, what actually happened and how to reproduce each bug.</p></details></li></ol>
       </section>
       <section id="skills" aria-labelledby="skills-title">
         <h2 id="skills-title">Technical skills<span>.</span></h2>
         <div class="keypad" role="group" aria-label="Choose a tool to see how I use it">
-          <button type="button" class="skill-key" aria-controls="skill-note" aria-pressed="true" data-use="UI automation" data-note="At ASAL, I wrote custom Cypress commands for browser steps that came up in more than one test." style="--key-index:0">
+          <button type="button" class="skill-key" data-skill="cypress" aria-controls="skill-note" aria-pressed="true" data-use="UI automation" data-note="At ASAL, I wrote custom Cypress commands for browser steps that came up in more than one test." style="--key-index:0">
             <span class="key-face"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 5a10 10 0 1 0 0 14"/><text x="12.5" y="15.2" fill="currentColor" stroke="none" font-size="12" text-anchor="middle" font-weight="720">cy</text></svg><span>Cypress</span></span>
           </button>
-          <button type="button" class="skill-key" aria-controls="skill-note" aria-pressed="false" data-use="API automation" data-note="I wrote Python tests to check how an API responded to a request, including the status code and the data it returned." style="--key-index:1">
+          <button type="button" class="skill-key" data-skill="pytest" aria-controls="skill-note" aria-pressed="false" data-use="API automation" data-note="I wrote Python tests to check how an API responded to a request, including the status code and the data it returned." style="--key-index:1">
             <span class="key-face"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20M5 2h6M5 8v11m5-11v14m5-14v8m5-8v5" stroke-width="2.8"/></svg><span>Pytest</span></span>
           </button>
-          <button type="button" class="skill-key" aria-controls="skill-note" aria-pressed="false" data-use="API testing" data-note="I used Postman to send requests, inspect response bodies and check that the HTTP status matched the expected result." style="--key-index:2">
+          <button type="button" class="skill-key" data-skill="postman" aria-controls="skill-note" aria-pressed="false" data-use="API testing" data-note="I used Postman to send requests, inspect response bodies and check that the HTTP status matched the expected result." style="--key-index:2">
             <span class="key-face"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m5 19 9-12 3 3-12 9Zm9-12 4-1-1 4M8 15l-2-2 6-4M16 11l-2 5-2-2"/></svg><span>Postman</span></span>
           </button>
-          <button type="button" class="skill-key" aria-controls="skill-note" aria-pressed="false" data-use="Bug reporting" data-note="I document the steps to reproduce a defect, what I expected, what happened instead and how severe the issue is." style="--key-index:3">
+          <button type="button" class="skill-key" data-skill="jira" aria-controls="skill-note" aria-pressed="false" data-use="Bug reporting" data-note="I document the steps to reproduce a defect, what I expected, what happened instead and how severe the issue is." style="--key-index:3">
             <span class="key-face"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 2h13a4 4 0 0 1 4 4v13a6 6 0 0 1-6-6V8h-5a6 6 0 0 1-6-6ZM2 9h9a4 4 0 0 1 4 4v9a6 6 0 0 1-6-6v-1H8a6 6 0 0 1-6-6ZM2 16h6v6a6 6 0 0 1-6-6Z"/></svg><span>Jira</span></span>
           </button>
-          <button type="button" class="skill-key" aria-controls="skill-note" aria-pressed="false" data-use="Dental clinic" data-note="I used Flutter to build the clinic screens. What staff could see and do depended on their role." style="--key-index:4">
+          <button type="button" class="skill-key" data-skill="flutter" aria-controls="skill-note" aria-pressed="false" data-use="Dental clinic" data-note="I used Flutter to build the clinic screens. What staff could see and do depended on their role." style="--key-index:4">
             <span class="key-face"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 12 12.5 1H20L6 16zm5 5 7-7h7l-7 7 6 6h-7z"/></svg><span>Flutter</span></span>
           </button>
-          <button type="button" class="skill-key" aria-controls="skill-note" aria-pressed="false" data-use="Nursery storefront" data-note="I built the Arabic catalogue and cart in JavaScript. The last step turns the selected plants and quantities into a WhatsApp order." style="--key-index:5">
+          <button type="button" class="skill-key" data-skill="javascript" aria-controls="skill-note" aria-pressed="false" data-use="Nursery storefront" data-note="I built the Arabic catalogue and cart in JavaScript. The last step turns the selected plants and quantities into a WhatsApp order." style="--key-index:5">
             <span class="key-face"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2"/><text x="13" y="18" text-anchor="middle" fill="currentColor" stroke="none" font-size="11" font-weight="760">JS</text></svg><span>JavaScript</span></span>
           </button>
-          <button type="button" class="skill-key" aria-controls="skill-note" aria-pressed="false" data-use="Version control" data-note="I use Git and GitHub to track changes across the projects I maintain, including this portfolio." style="--key-index:6">
+          <button type="button" class="skill-key" data-skill="git" aria-controls="skill-note" aria-pressed="false" data-use="Version control" data-note="I use Git and GitHub to track changes across the projects I maintain, including this portfolio." style="--key-index:6">
             <span class="key-face"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" transform="rotate(45 12 12)"/><path d="M7 6l10 9M11 10v7"/><g fill="currentColor" stroke="none"><circle cx="11" cy="10" r="2"/><circle cx="16.5" cy="15" r="2"/><circle cx="11" cy="17" r="2"/></g></svg><span>Git</span></span>
           </button>
-          <button type="button" class="skill-key" aria-controls="skill-note" aria-pressed="false" data-use="Testing environments" data-note="During my QA training, I learned how Docker and Jenkins fit into a team’s build and test process." style="--key-index:7">
+          <button type="button" class="skill-key" data-skill="docker" aria-controls="skill-note" aria-pressed="false" data-use="Testing environments" data-note="During my QA training, I learned how Docker and Jenkins fit into a team’s build and test process." style="--key-index:7">
             <span class="key-face"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 13h15q2 0 2-2l3 1-2 2c-3 7-16 8-18-1zM4 10h1m3 0h1m3 0h1m3 0h1M8 7h1m3 0h1m0-3h-1" stroke-width="2.2"/></svg><span>Docker</span></span>
           </button>
-          <button type="button" class="skill-key" aria-controls="skill-note" aria-pressed="false" data-use="Test scripts" data-note="I used Python with Pytest to write automated checks during my QA training at ASAL." style="--key-index:8">
+          <button type="button" class="skill-key" data-skill="python" aria-controls="skill-note" aria-pressed="false" data-use="Test scripts" data-note="I used Python with Pytest to write automated checks during my QA training at ASAL." style="--key-index:8">
             <span class="key-face"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2c-5 0-5 1-5 5h6M7 7H5c-4 0-4 10 0 10h2v-2c0-2 1-3 3-3h4c2 0 3-1 3-3V6c0-3-1-4-5-4Zm0 20c5 0 5-1 5-5h-6m6 0h2c4 0 4-10 0-10h-2M7 17v1c0 3 1 4 5 4M10 4.8h.2m3.8 14.4h.2"/></svg><span>Python</span></span>
           </button>
-          <button type="button" class="skill-key" aria-controls="skill-note" aria-pressed="false" data-use="Clinic database" data-note="I designed the relationships between tables in Oracle and used SQL to check that the API returned the right patient records." style="--key-index:9">
+          <button type="button" class="skill-key" data-skill="sql" aria-controls="skill-note" aria-pressed="false" data-use="Clinic database" data-note="I designed the relationships between tables in Oracle and used SQL to check that the API returned the right patient records." style="--key-index:9">
             <span class="key-face"><svg aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3.5"/><path d="M4 5.5v13c0 4.7 16 4.7 16 0v-13M4 12c0 4.7 16 4.7 16 0"/></svg><span>SQL</span></span>
           </button>
-          <button type="button" class="skill-key" aria-controls="skill-note" aria-pressed="false" data-use="Retail automation" data-note="I use Google Apps Script to combine sales, targets and inventory into a weekly report in Google Sheets." style="--key-index:10">
+          <button type="button" class="skill-key" data-skill="sheets" aria-controls="skill-note" aria-pressed="false" data-use="Retail automation" data-note="I use Google Apps Script to combine sales, targets and inventory into a weekly report in Google Sheets." style="--key-index:10">
             <span class="key-face"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 2h11l5 5v15H4zM14 2v6h6M7.5 11h9v7h-9zm4.5 0v7m-4.5-3.5h9"/></svg><span>Sheets</span></span>
           </button>
-          <button type="button" class="skill-key" aria-controls="skill-note" aria-pressed="false" data-use="Merchandising" data-note="I use Tableau to review sales and stock by style and check the figures that go into retail reports." style="--key-index:11">
+          <button type="button" class="skill-key" data-skill="tableau" aria-controls="skill-note" aria-pressed="false" data-use="Merchandising" data-note="I use Tableau to review sales and stock by style and check the figures that go into retail reports." style="--key-index:11">
             <span class="key-face"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 8v8m-4-4h8M12 1v4m-2-2h4m-2 16v4m-2-2h4M1 12h4m-2-2v4m16-2h4m-2-2v4M6 4v4M4 6h4m10-2v4m-2-2h4M6 16v4m-2-2h4m10-2v4m-2-2h4"/></svg><span>Tableau</span></span>
           </button>
         </div>
@@ -306,59 +261,44 @@
 
 
 <dialog class="case" id="clinic-case" aria-labelledby="clinic-title">
-  <button type="button" class="icon-btn close" aria-label="Close dental clinic case study" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
-  <div class="case-head">
-    <div>
-      <p>Arab American University</p>
-      <h2 id="clinic-title">Dental Clinic System<span aria-hidden="true">.</span></h2>
+    <button type="button" class="icon-btn close" aria-label="Close case study" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <div class="case-head">
+      <div><p dir="auto">Arab American University</p><h2 id="clinic-title" dir="auto">Dental Clinic System<span aria-hidden="true">.</span></h2></div>
+      <img src="motion/clinic.webp" width="168" height="168" loading="lazy" alt="">
     </div>
-    <img src="motion/clinic.webp" width="168" height="168" loading="lazy" alt="">
-  </div>
-  <div class="case-body" role="region" aria-labelledby="clinic-title" tabindex="0">
-    <p class="case-intro">At a follow-up visit, staff need to know what happened last time. The app puts the patient’s chart and treatment history together, so the team can pick up where it left off.</p>
-    <p>I led development of the Flutter app, API and database. I set up permissions for each role and checked that the API returned the right records. After launch, I maintained the system on the university’s servers.</p>
-    <p class="case-result"><strong>50–70%</strong> <span>Estimated reduction in time spent on routine clinic tasks after launch.</span></p>
-    <p class="case-tools">Flutter · JavaScript · Oracle</p>
-    <div class="share-row"><button type="button" class="copy-project"><svg aria-hidden="true"><use href="#link"/></svg><span aria-live="polite">Copy project link</span></button></div>
-  </div>
-</dialog>
-<dialog class="case" id="retail-case" aria-labelledby="trade-title">
-  <button type="button" class="icon-btn close" aria-label="Close retail reporting case study" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
-  <div class="case-head">
-    <div>
-      <p>The Giving Movement</p>
-      <h2 id="trade-title">Retail Reporting<span aria-hidden="true">.</span></h2>
+    <div class="case-body" role="region" aria-labelledby="clinic-title" tabindex="0">
+      <p class="case-intro" dir="auto">At a follow-up visit, staff need to know what happened last time. The app puts the patient’s chart and treatment history together, so the team can pick up where it left off.</p><p dir="auto">I led development of the Flutter app, API and database. I set up permissions for each role and checked that the API returned the right records. After launch, I maintained the system on the university’s servers.</p>
+      <p class="case-result"><strong>50–70%</strong> <span>Estimated reduction in time spent on routine clinic tasks after launch.</span></p>
+      <p class="case-tools">Flutter · JavaScript · Oracle</p>
+      
+      <div class="share-row"><button type="button" class="copy-project"><svg aria-hidden="true"><use href="#link"/></svg><span aria-live="polite">Copy project link</span></button></div>
+    </div></dialog>
+<dialog class="case" id="retail-case" aria-labelledby="retail-title">
+    <button type="button" class="icon-btn close" aria-label="Close case study" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <div class="case-head">
+      <div><p dir="auto">The Giving Movement</p><h2 id="retail-title" dir="auto">Retail Reporting<span aria-hidden="true">.</span></h2></div>
+      <img src="motion/retail.webp" width="168" height="168" loading="lazy" alt="">
     </div>
-    <img src="motion/retail.webp" width="168" height="168" loading="lazy" alt="">
-  </div>
-  <div class="case-body" role="region" aria-labelledby="trade-title" tabindex="0">
-    <p class="case-intro">When a style sells less than expected, the first question is whether it was in stock. Sales, targets and inventory came from separate sources.</p>
-    <p>I used Apps Script to bring sales, targets and inventory into Google Sheets. The team can now compare online and store performance with the previous week and last year, then look at a specific style or colour.</p>
-    <p class="case-tools">Google Apps Script · Sheets · Tableau</p>
-    <div class="share-row"><button type="button" class="copy-project"><svg aria-hidden="true"><use href="#link"/></svg><span aria-live="polite">Copy project link</span></button></div>
-  </div>
-</dialog>
+    <div class="case-body" role="region" aria-labelledby="retail-title" tabindex="0">
+      <p class="case-intro" dir="auto">When a style sells less than expected, the first question is whether it was in stock. Sales, targets and inventory came from separate sources.</p><p dir="auto">I used Apps Script to bring the data into Google Sheets, check that the sources were up to date and compare sales with the previous week and last year. The team could narrow the report to a category, style or colour and check which sizes were available.</p><p dir="auto">I also built Tableau reports to identify slow sellers and products that were in stock but had no sales.</p>
+      
+      <p class="case-tools">Google Apps Script · Sheets · Tableau</p>
+      
+      <div class="share-row"><button type="button" class="copy-project"><svg aria-hidden="true"><use href="#link"/></svg><span aria-live="polite">Copy project link</span></button></div>
+    </div></dialog>
 <dialog class="case" id="nursery-case" aria-labelledby="nursery-title">
-  <button type="button" class="icon-btn close" aria-label="Close nursery case study" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
-  <div class="case-head">
-    <div>
-      <p>Aqqaba, Tubas · Palestine</p>
-      <h2 id="nursery-title">Yasmeen <bdi class="keep">Al-Sham</bdi> Nursery<span aria-hidden="true">.</span></h2>
+    <button type="button" class="icon-btn close" aria-label="Close case study" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <div class="case-head">
+      <div><p dir="auto">Aqqaba, Tubas · Palestine</p><h2 id="nursery-title" dir="auto">Yasmeen Al-Sham Nursery<span aria-hidden="true">.</span></h2></div>
+      <img src="motion/nursery.webp" width="168" height="168" loading="lazy" alt="">
     </div>
-    <img src="motion/nursery.webp" width="168" height="168" loading="lazy" alt="">
-  </div>
-  <div class="case-body" role="region" aria-labelledby="nursery-title" tabindex="0">
-    <p class="case-intro">A customer might want several kinds of seedlings and a different quantity of each. I wanted them to be able to send that order without typing out the whole list.</p>
-    <p>I built the right-to-left catalogue and cart. Customers review the plants, supplies and quantities before sending a WhatsApp message. The nursery team manages orders and accounts from a separate dashboard.</p>
-    <p class="case-tools">JavaScript · Cloudflare Workers · D1</p>
-    <div class="nursery-links">
-      <a href="https://yasmeen-alsham-aqqaba.eamdasalamah.chatgpt.site/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#world"/></svg>Visit store</a>
-      <a href="https://github.com/ImadSalamah/yasmeen-alsham" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#github"/></svg>View code</a>
-    </div>
-    <div class="share-row"><button type="button" class="copy-project"><svg aria-hidden="true"><use href="#link"/></svg><span aria-live="polite">Copy project link</span></button></div>
-  </div>
-</dialog>
-
+    <div class="case-body" role="region" aria-labelledby="nursery-title" tabindex="0">
+      <p class="case-intro" dir="auto">A customer might want several kinds of seedlings and a different quantity of each. I wanted them to be able to send that order without typing out the whole list.</p><p dir="auto">I built the right-to-left catalogue and cart. Customers review the plants, supplies and quantities before sending a WhatsApp message. The nursery team manages orders and accounts from a separate dashboard.</p>
+      
+      <p class="case-tools">JavaScript · Cloudflare Workers · D1</p>
+      <div class="nursery-links"><a href="https://yasmeen-alsham-aqqaba.eamdasalamah.chatgpt.site/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#world"/></svg>Visit store</a><a href="https://github.com/ImadSalamah/yasmeen-alsham" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#github"/></svg>View code</a></div>
+      <div class="share-row"><button type="button" class="copy-project"><svg aria-hidden="true"><use href="#link"/></svg><span aria-live="polite">Copy project link</span></button></div>
+    </div></dialog>
 <dialog id="certificate" aria-labelledby="certificate-title">
   <header>
     <h2 id="certificate-title">Certificate</h2>

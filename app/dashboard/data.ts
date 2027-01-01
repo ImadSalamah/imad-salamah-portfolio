@@ -1,8 +1,7 @@
+import {skillNames,isProjectKey} from '../content';
 export const ranges = ['7', '30', '90', 'all'] as const;
 export type Range = (typeof ranges)[number];
 export const pageSize = 10;
-export const categories = ['clinic', 'retail', 'nursery'] as const;
-type Category = typeof categories[number];
 export type Totals = [number, number, number, number];
 export type Point = { date: string, values: Totals };
 export type EventRow = { day: string, event: string, total: number };
@@ -29,7 +28,8 @@ export function summarize(rows: EventRow[], dates: ReturnType<typeof filters>) {
   const from = range==='all' ? valid.reduce((first,row)=>row.day < first ? row.day : first, today) : start;
   const monthly = dayStamp(today)-dayStamp(from) >= 90*dayMS;
   const values = new Map<string,Totals>();
-  const projects:Record<Category,number> = {clinic:0, retail:0, nursery:0};
+  const projects:Record<string,number> = {};
+  const skills:Record<string,number> = Object.fromEntries(Object.keys(skillNames).map(id=>[id,0]));
   const totals=blank();
   const dateKey = (d:string) => monthly ? d.slice(0,7)+'-01' : d;
   // Fill days with no events so a quiet week is drawn on the right scale.
@@ -46,16 +46,19 @@ export function summarize(rows: EventRow[], dates: ReturnType<typeof filters>) {
     else if (event==='cv-download') index=2;
     else if (event==='messages') index=3;
     else {
-      const category=categories.find(c=>c===event);
-      if (!category) continue;
-      projects[category]+=total;
+      if(event.startsWith('skill-')&&Object.hasOwn(skills,event.slice(6))) {
+        skills[event.slice(6)]+=total;
+        continue;
+      }
+      if(!isProjectKey(event))continue;
+      projects[event]=(projects[event]||0)+total;
       index=1;
     }
     totals[index]+=total;
     point[index]+=total;
   }
   const points:Point[] = Array.from(values,([date,values])=>({date,values}));
-  return { from, monthly, points, projects, totals };
+  return { from, monthly, points, projects, skills, totals };
 }
 
 export async function readDashboard(db:D1Database, url: URL, now: Date) {
