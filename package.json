@@ -6,8 +6,8 @@
     "node": ">=22.16.0"
   },
   "scripts": {
-    "test": "node --import tsx source/test-dashboard.mjs",
-    "static": "node source/prepare.mjs",
+    "test": "node --import tsx source/test-dashboard.mjs && node --import tsx source/test-experience.mjs",
+    "static": "node --import tsx source/prepare.mjs",
     "site": "node source/prepare.mjs --site",
     "build": "node source/build-pages.mjs",
     "test:pages": "npm run build && node source/test-pages.mjs"

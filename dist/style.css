@@ -142,7 +142,8 @@ h1 span{margin-left:.02em}
 .timeline li:not(:last-child){padding-bottom:clamp(1.6rem,2.3vw,2.5rem)}
 .timeline li:before{position:absolute;content:'';top:4px;left:0;width:13px;height:13px;border-radius:50%;border:2px solid var(--quiet);box-shadow:0 0 0 5px var(--sheet);background:var(--sheet);z-index:1;transition:background .2s,border-color .2s}
 .timeline li.reached:before{border-color:var(--orange);background:var(--orange)}
-.timeline summary{position:relative;cursor:pointer;list-style:none;display:grid;gap:.32rem;padding-inline-end:2.6rem}
+.timeline .position,.timeline summary{display:grid;gap:.32rem}
+.timeline summary{position:relative;cursor:pointer;list-style:none;padding-inline-end:2.6rem}
 .timeline summary::-webkit-details-marker{display:none}
 .timeline summary:focus-visible{outline:2px solid var(--accent);outline-offset:.25rem}
 .timeline strong,.skill-note h3{display:block;font-size:clamp(1.18rem,1.57vw,1.57rem);font-weight:590;letter-spacing:-.04em;line-height:1.22}
@@ -204,7 +205,7 @@ details[open] p{animation:reveal .32s ease-out}
   @keyframes reveal{from{opacity:.22;transform:translateY(14px)}to{opacity:1;transform:none}}
   @keyframes mount-key{0%{opacity:.05;transform:translateY(-21%) scale(.97)}73%{opacity:1;transform:translateY(2.4%)}100%{opacity:1;transform:none}}
 }
-.paper time,.course-date,.courses p span{font:400 .875rem/1.45 var(--mono);color:var(--quiet);white-space:nowrap}
+.qualifications time,.course-date,.courses p span{font:400 .875rem/1.45 var(--mono);color:var(--quiet);white-space:nowrap}
 #education,#training{scroll-margin-top:clamp(2.2rem,6vw,5rem)}
 .qualifications{border-top:1px solid var(--line);padding-top:calc(var(--spacing)*.72)}
 .degree h3{font-size:clamp(1.8rem,2.75vw,3rem);line-height:1.1;max-width:13.8em;margin:.78rem 0 1.4rem}
@@ -511,7 +512,7 @@ dialog.case[open]{display:flex;flex-direction:column;overflow:hidden}
   .send-row{align-items:stretch;flex-direction:column}
 }
 @media(max-width:420px){
-  .paper time,.course-date,.courses p span{font-size:.84rem}
+  .qualifications time,.course-date,.courses p span{font-size:.84rem}
 }
 @media(max-width:365px){
   .end-hero .sep,.place time{display:none}

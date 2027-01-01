@@ -1,4 +1,5 @@
 import template from '../app/portfolio.html?raw';
+import { renderExperience } from '../app/experience';
 import {POST as count} from '../app/api/activity/route';
 import {POST as contact} from '../app/api/contact/route';
 import {serveDashboard} from '../app/dashboard/handler';
@@ -26,7 +27,7 @@ async function route(r:Request,env:Cloudflare.Env){
   if(path!=='/')return env.ASSETS.fetch(r);
   const ownerLink=config && await signedIn(r,config).catch(()=>false)
     ? `<a class="owner-link" referrerpolicy="no-referrer" href="${config.path}">Dashboard</a>` : '';
-  let html=template.replaceAll('__SITE_ORIGIN__',url.origin)
+  let html=renderExperience(template).replaceAll('__SITE_ORIGIN__',url.origin)
     .replace('__DEGREE_ACTION__',PUBLIC_DEGREE_LINK).replace('<!--owner-tools-->',ownerLink);
   if(!env.DB)html=html.replace('<html lang="en">','<html lang="en" data-static="true">');
   return new Response(r.method==='HEAD'?null:html,{headers:{

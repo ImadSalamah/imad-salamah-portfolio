@@ -9,7 +9,8 @@ const route=text('app/route.ts');
 const copy=route.match(/^const requestCopy = '([^']+)';/m)?.[1];
 if (!copy) throw new Error('Missing degree request link');
 if(!process.argv.includes('--site')) {
-  const preview=html
+  const { renderExperience }=await import('../app/experience.ts');
+  const preview=renderExperience(html)
     .replace('<html lang="en">','<html lang="en" data-static="true">')
     .replace('__DEGREE_ACTION__',copy)
     .replace('<!--owner-tools-->','')

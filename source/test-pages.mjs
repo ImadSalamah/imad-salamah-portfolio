@@ -26,6 +26,9 @@ try{
   assert.ok(home.includes(origin+'/profile/imad-salamah-preview.jpg'));
   assert.ok(!home.includes('data-static="true"')&&!home.includes('>Dashboard</a>')&&!home.includes('accounts.google.com/gsi'));
   assert.ok(!home.includes('degree.png')&&!home.includes('__DEGREE_ACTION__'));
+  assert.match(home,/Palestinian Land Authority \(PLA\)<\/strong>\s*<span class="role">Computer Engineer/);
+  assert.match(home,/<time datetime="2027-01">Jan 2027<\/time>/);
+  assert.doesNotMatch(home,/__(?:PLA|TGM|RETAIL)_/);
   const result=await get(route);
   const gate=await result.text();
   assert.match(gate,/Owner sign-in/);
