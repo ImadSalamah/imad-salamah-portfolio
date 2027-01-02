@@ -47,9 +47,9 @@ The server checks the signed-in owner before querying the database. The private 
 
 ## Email alerts
 
-Open **Edit portfolio → Email alerts** to view the destination, pause or enable notifications, check the latest delivery request or send a test. On first use, follow the activation link in the FormSubmit email for this site. Check spam if necessary. An accepted request confirms handoff to the mail service. Check the receiving inbox to verify delivery.
+Open **Edit portfolio → Email alerts** to view the destination, pause or enable notifications, check the latest delivery request or send a test. On first use, claim the form using the ShipMyForm email for this site. Check spam if necessary. An accepted request confirms handoff to the mail service. Check the receiving inbox to verify delivery.
 
-A new saved contact triggers one background notification. FormSubmit receives the destination email address, a generic notification, the public site URL and request time. The visitor's name, email, message and private dashboard URL stay out of that request. The Worker retries a temporary server error once on a later visit within 24 hours. If mail is unavailable or the limit of 30 notifications per hour is reached, the original message stays in **Inbox**.
+A new saved contact triggers one background notification. ShipMyForm receives the destination email address, a generic notification, the public site URL and request time. The visitor's name, email, message and private dashboard URL stay out of that request. The Worker retries a temporary server error once on a later visit within 24 hours. If mail is unavailable or the limit of 30 notifications per hour is reached, the original message stays in **Inbox**.
 
 ## Test and prepare the server
 

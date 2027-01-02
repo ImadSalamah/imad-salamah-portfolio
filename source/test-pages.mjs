@@ -296,17 +296,17 @@ try{
   assert.equal(state.enabled,true);
   assert.match(state.last,/Accepted/);
   assert.equal(sent.length,1);
-  assert.equal(sent[0].url,'https://formsubmit.co/ajax/'+owner);
+  assert.equal(sent[0].url,'https://shipmyform.com/to/'+encodeURIComponent(owner));
   assert.equal(sent[0].referer,origin+'/');
-  assert.equal(JSON.parse(sent[0].body)._url,origin+'/');
+  assert.equal(JSON.parse(sent[0].body).site,origin+'/');
   for(const value of [test.id,test.name,test.email,test.message,route])assert.ok(!sent[0].body.includes(value));
   assert.equal((await alerts('pause')).enabled,false);
   assert.equal((await post('/api/contact',{...test,id:randomUUID()})).status,201);
   await new Promise(resolve=>setTimeout(resolve,45));
   assert.equal(sent.length,1);
   assert.equal((await alerts('enable')).enabled,true);
-  reply={success:'false',message:'This form needs Activation.'};
-  assert.match((await alerts('test')).last,/activate alerts/);
+  reply={ok:true,claimRequired:true,message:'Check your inbox to claim your form.'};
+  assert.match((await alerts('test')).last,/confirm your ShipMyForm address/);
   reply={success:false};
   assert.match((await alerts('test')).last,/did not accept/);
   const finalMessage={...test,id:randomUUID()};
@@ -320,7 +320,7 @@ try{
   mailCode=503;
   assert.match((await alerts('test')).last,/retry is pending/);
   // Force a fresh isolate by reloading the worker. Never send real mail.
-  await db.prepare("UPDATE portfolio_alerts SET requested=unixepoch()-180 WHERE status='temporary'").run();
+  await db.prepare("UPDATE portfolio_alerts SET requested=unixepoch()-180 WHERE status='temporary-503'").run();
   mailCode=200;reply={success:true};
   await mf.setOptions({...opts,d1Databases:['DB'],bindings:{OWNER_ROUTE:route,OWNER_EMAIL:owner,ALERT_EMAIL:owner},
     outboundService:async request=>{

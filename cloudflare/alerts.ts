@@ -2,7 +2,7 @@ import {deny} from './auth';
 import {privateFile} from './versions';
 
 const labels:Record<string,string>={
-  pending:'Delivery requested',accepted:'Accepted by the mail service',activation:'Check your email to activate alerts',
+  pending:'Delivery requested',accepted:'Accepted by the mail service',activation:'Check your email to confirm your ShipMyForm address',
   temporary:'Mail service temporarily unavailable. One retry is pending.',
   failed:'Delivery not confirmed. Check your inbox or try a test.',
   declined:'The mail service did not accept the notification.',
@@ -13,7 +13,8 @@ const labels:Record<string,string>={
 };
 function statusText(raw:string){
   const status=raw.replace(/^retried-/,'');
-  if(status==='temporary'&&raw!==status)return 'Mail delivery failed again. Your message is saved.';
+  if(/^temporary-5\d\d$/.test(status))return 'Mail service returned HTTP '+status.slice(-3)+
+    (raw!==status?'. Message saved.':'. One retry is pending.');
   if(/^http-[1-5]\d\d$/.test(status))return 'Mail service returned HTTP '+status.slice(5)+'.';
   return labels[status]||labels.failed;
 }
@@ -28,17 +29,17 @@ async function deliver(to:string,site:string,test:boolean) {
   const subject=test?'Portfolio email alerts · Test':'New portfolio message · Imad Salamah';
   const body=test?'This is a test of your portfolio email alerts.':
     'Someone used your portfolio contact form. Sign in to your private dashboard and open Inbox to read the message.';
-  const res=await fetch('https://formsubmit.co/ajax/'+to,{
+  const res=await fetch('https://shipmyform.com/to/'+encodeURIComponent(to),{
     method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json','Origin':site,'Referer':site+'/'},
     redirect:'manual',signal:AbortSignal.timeout(10000),
-    body:JSON.stringify({name:'Portfolio',_subject:subject,message:body,_url:site+'/',time:new Date().toISOString()})
+    body:JSON.stringify({name:'Portfolio',_subject:subject,message:body,site:site+'/',time:new Date().toISOString()})
   });
   // Store only a delivery category. Do not persist provider pages or tokens.
-  const data=await res.json().catch(()=>null) as {success?:boolean|string;message?:string}|null;
-  if(res.ok&&(data?.success===true||data?.success==='true'))return 'accepted';
-  if(/activat|confirm your email/i.test(data?.message||''))return 'activation';
+  const data=await res.json().catch(()=>null) as {success?:boolean;ok?:boolean;message?:string;claimRequired?:boolean}|null;
+  if(data?.claimRequired||/claim your|check your inbox|verify your email/i.test(data?.message||''))return 'activation';
+  if(res.ok&&data&&data.ok!==false&&data.success!==false)return 'accepted';
   if(/web server|html file|referer|origin/i.test(data?.message||''))return 'origin';
-  if(res.status>=500)return 'temporary';
+  if(res.status>=500)return 'temporary-'+res.status;
   if(!res.ok)return 'http-'+res.status;
   return data?'declined':'unexpected';
 }
@@ -56,7 +57,10 @@ export async function retryOnce(env:Cloudflare.Env,url:URL){
   const db=env.DB,to=recipient(env,url);
   if(!db||!to||Date.now()<nextCheck)return;
   nextCheck=Date.now()+300000;
-  const eligible=`status IN ('failed','temporary') AND requested BETWEEN unixepoch()-86400 AND unixepoch()-60`;
+  // A notification from the previous provider that ended with a 5xx can
+  // move to the new transport once. Never migrate uncertain or accepted sends.
+  const eligible=`(status='retried-temporary' OR status GLOB 'temporary-5[0-9][0-9]')
+    AND requested BETWEEN unixepoch()-86400 AND unixepoch()-60`;
   const row=await db.prepare(`SELECT id FROM portfolio_alerts WHERE ${eligible} ORDER BY requested LIMIT 1`).first<{id:string}>();
   if(!row)return;
   const claim=await db.prepare(`UPDATE portfolio_alerts SET status='pending',requested=unixepoch()

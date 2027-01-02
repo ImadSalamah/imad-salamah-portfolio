@@ -14,7 +14,7 @@ The public portfolio, contact form, analytics and private dashboard run on Pages
 
 The Worker creates tables for version history, archived CVs, uploaded media and delivery status alongside the existing content tables. No manual schema changes are needed. Keep D1 attached across releases. Monitor its storage as uploaded files and previous versions accumulate.
 
-On the production portfolio domain, the notification recipient defaults to the public contact address. Other hosts have no recipient unless an operator sets `ALERT_EMAIL` in that environment. Set this to a mailbox you control, then choose **Edit portfolio → Email alerts → Send test email** and confirm FormSubmit's activation email for that origin. Check the destination mailbox for a second test to verify delivery. Test suites mock the mail service. Pausing alerts has no effect on contact storage.
+On the production portfolio domain, the notification recipient defaults to the public contact address. Other hosts have no recipient unless an operator sets `ALERT_EMAIL` in that environment. Set this to a mailbox you control, then choose **Edit portfolio → Email alerts → Send test email** and confirm the ShipMyForm claim email for that origin. Check the destination mailbox for a second test to verify delivery. Test suites mock the mail service. Pausing alerts has no effect on contact storage.
 
 ## First password
 

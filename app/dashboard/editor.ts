@@ -55,10 +55,10 @@ export function renderEditor(state:Published,nonce:string,css:string,client:stri
           </section>
           <section class="panel utility" id="alerts" hidden>
             <h2>Email alerts</h2>
-            <p class="hint">Receive a notification when a new message reaches your inbox. FormSubmit receives your notification address and a generic alert. Visitor details stay in your dashboard.</p>
+            <p class="hint">Receive a notification when a new message reaches your inbox. ShipMyForm receives your notification address and a generic alert. Visitor details stay in your dashboard.</p>
             <div class="alert-state"><strong id="recipient"></strong><span class="badge" id="enabled"></span></div>
             <p class="hint" id="latest"></p>
-            <p class="hint">On first use, check your inbox or spam folder for the FormSubmit activation email and confirm the form once. Up to 30 alerts per hour.</p>
+            <p class="hint">On first use, check your inbox or spam for a ShipMyForm email and claim the form for this site. Delivery is subject to the service’s free quota and a local limit of 30 alerts per hour.</p>
             <div class="actions"><button type="button" id="test-mail" class="secondary" disabled>Send test email</button>
             <button type="button" id="toggle-mail" class="minor" disabled>Pause alerts</button></div>
             <p class="notice" id="mail-notice" role="status"></p>
