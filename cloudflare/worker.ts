@@ -4,7 +4,7 @@ import {POST as count} from '../app/api/activity/route';
 import {POST as contact} from '../app/api/contact/route';
 import {serveDashboard} from '../app/dashboard/handler';
 import {published,update,pdf} from './content';
-import {notify,alertPanel} from './alerts';
+import {notify,alertPanel,retryOnce} from './alerts';
 import {oldCV,media} from './versions';
 import {prepareDb} from './database';
 import {access,deny,failed,settings,signedIn,signIn} from './auth';
@@ -55,6 +55,7 @@ async function route(r:Request,env:Cloudflare.Env,ctx:ExecutionContext){
   const ownerLink=config && await signedIn(r,config).catch(()=>false)
     ? `<a class="owner-link" referrerpolicy="no-referrer" href="${config.path}">Dashboard</a>` : '';
   const state=env.DB?await published(env.DB):undefined;
+  if(config&&r.method==='GET')ctx.waitUntil(retryOnce(env,url).catch(()=>{}));
   const shell=template.replaceAll('__SITE_ORIGIN__',url.origin)
     .replace('__DEGREE_ACTION__',PUBLIC_DEGREE_LINK).replace('<!--owner-tools-->',ownerLink);
   let html=renderExperience(shell,new Date(),state?.content);

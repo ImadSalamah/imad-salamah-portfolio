@@ -9,11 +9,11 @@ const script=readFileSync('cloudflare-dist/_worker.js','utf8');
 const opts={outboundService:()=>{throw Error('Unexpected external request')},modules:true,script,
   compatibilityDate:'2026-05-12',serviceBindings:{ASSETS:()=>new Response('Missing',{status:404})}};
 const sent=[];
-let reply={success:'true'};
+let reply={success:'true'},mailCode=200;
 const mf=new Miniflare({...opts,d1Databases:['DB'],bindings:{OWNER_ROUTE:route,OWNER_EMAIL:owner,ALERT_EMAIL:owner},
   outboundService:async request=>{
     sent.push({url:request.url,referer:request.headers.get('referer'),body:await request.text()});
-    return Response.json(reply);
+    return Response.json(reply,{status:mailCode});
   }});
 const post=(url,body={},headers={})=>mf.dispatchFetch(origin+url,{method:'POST',headers:{
   Origin:origin,'Content-Type':'application/json','Sec-Fetch-Site':'same-origin',...headers
@@ -291,6 +291,7 @@ try{
   assert.equal(sent.length,1);
   assert.equal(sent[0].url,'https://formsubmit.co/ajax/'+owner);
   assert.equal(sent[0].referer,origin+'/');
+  assert.equal(JSON.parse(sent[0].body)._url,origin+'/');
   for(const value of [test.id,test.name,test.email,test.message,route])assert.ok(!sent[0].body.includes(value));
   assert.equal((await alerts('pause')).enabled,false);
   assert.equal((await post('/api/contact',{...test,id:randomUUID()})).status,201);
@@ -300,15 +301,35 @@ try{
   reply={success:'false',message:'This form needs Activation.'};
   assert.match((await alerts('test')).last,/activate alerts/);
   reply={success:false};
-  assert.match((await alerts('test')).last,/not confirmed/);
+  assert.match((await alerts('test')).last,/did not accept/);
   const finalMessage={...test,id:randomUUID()};
   assert.equal((await post('/api/contact',finalMessage)).status,201);
   assert.equal((await post('/api/contact',finalMessage)).status,201);
   for(let i=0;i<40&&sent.length<4;i++)await new Promise(resolve=>setTimeout(resolve,20));
   assert.equal(sent.length,4);
   assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM contact_messages').first()).n,3);
+  mailCode=403;
+  assert.match((await alerts('test')).last,/HTTP 403/);
+  mailCode=503;
+  assert.match((await alerts('test')).last,/retry is pending/);
+  // Force a fresh isolate by reloading the worker. Never send real mail.
+  await db.prepare("UPDATE portfolio_alerts SET requested=unixepoch()-180 WHERE status='temporary'").run();
+  mailCode=200;reply={success:true};
+  await mf.setOptions({...opts,d1Databases:['DB'],bindings:{OWNER_ROUTE:route,OWNER_EMAIL:owner,ALERT_EMAIL:owner},
+    outboundService:async request=>{
+      sent.push({url:request.url,body:await request.text()});
+      return Response.json(reply);
+    }});
+  const retryPage=await get('/');
+  await retryPage.text();
+  for(let i=0;i<50&&sent.length<7;i++)await new Promise(resolve=>setTimeout(resolve,25));
+  assert.equal(sent.length,7);
+  assert.match((await alerts('status')).last,/Accepted/);
+  await (await get('/')).text();
+  await new Promise(resolve=>setTimeout(resolve,30));
+  assert.equal(sent.length,7);
   console.log('Owner alert privacy, activation, pausing, duplicate prevention and handling mail failure passed.');
-  await db.prepare('UPDATE owner_sessions SET expires=0').run();
+  await (await mf.getD1Database('DB')).prepare('UPDATE owner_sessions SET expires=0').run();
   assert.equal((await write(doc,3)).status,404);
   // An expired session must be refused before the body is processed.
   assert.equal((await upload(next,2)).status,404);
