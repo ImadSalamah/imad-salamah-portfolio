@@ -15,6 +15,7 @@ function statusText(raw:string){
   const status=raw.replace(/^retried-/,'');
   if(/^temporary-5\d\d$/.test(status))return 'Mail service returned HTTP '+status.slice(-3)+
     (raw!==status?'. Message saved.':'. One retry is pending.');
+  if(status==='http-429')return 'The mail service is rate-limiting requests (HTTP 429). Your inbox still receives messages. Try a test later.';
   if(/^http-[1-5]\d\d$/.test(status))return 'Mail service returned HTTP '+status.slice(5)+'.';
   return labels[status]||labels.failed;
 }
@@ -91,5 +92,6 @@ export async function alertPanel(r:Request,env:Cloudflare.Env,action:string) {
   const latest=await db.prepare("SELECT status,requested FROM portfolio_alerts WHERE id!='paused' ORDER BY requested DESC,rowid DESC LIMIT 1")
     .first<{status:string;requested:number}>();
   return Response.json({enabled:!!to&&!paused,recipient:to,
+    attention:!!latest&&!['accepted','pending'].includes(latest.status.replace(/^retried-/,'')),
     last:latest?statusText(latest.status):'No alerts requested yet.',time:latest?.requested||0},{headers:privateFile});
 }

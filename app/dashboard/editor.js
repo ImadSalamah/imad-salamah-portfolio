@@ -543,11 +543,17 @@
       const info=await send('alerts&action='+action,'application/json','{}');
       mailEnabled=info.enabled;
       $('#recipient').textContent=info.recipient||'No recipient configured';
-      $('#enabled').textContent=info.enabled?'On':'Off';
+      $('#enabled').textContent=!info.enabled?'Off':info.attention?'Check delivery':'On';
+      if(action==='test')message(hint,info.last,info.attention?'error':'success');
+      else message(hint,'');
       $('#latest').textContent=info.last+(info.time?' · '+new Date(info.time*1000).toLocaleString():'');
       toggle.textContent=mailEnabled?'Pause alerts':'Enable alerts';
       test.disabled=!info.enabled;toggle.disabled=!info.recipient;
-    }catch(e){message(hint,e.message,'error');}
+    }catch(e){
+      message(hint,e.message,'error');
+      if(mailEnabled)test.disabled=false;
+      if($('#recipient').textContent)toggle.disabled=false;
+    }
   }
   $('#test-mail').onclick=()=>mail('test');
   $('#toggle-mail').onclick=()=>mail(mailEnabled?'pause':'enable');

@@ -294,6 +294,7 @@ try{
   const alerts=async action=>(await call('alerts&action='+action)).json();
   const state=await alerts('status');
   assert.equal(state.enabled,true);
+  assert.equal(state.attention,false);
   assert.match(state.last,/Accepted/);
   assert.equal(sent.length,1);
   assert.equal(sent[0].url,'https://shipmyform.com/to/'+encodeURIComponent(owner));
@@ -317,6 +318,10 @@ try{
   assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM contact_messages').first()).n,3);
   mailCode=403;
   assert.match((await alerts('test')).last,/HTTP 403/);
+  mailCode=429;
+  const busy=await alerts('test');
+  assert.equal(busy.attention,true);
+  assert.match(busy.last,/429/);
   mailCode=503;
   assert.match((await alerts('test')).last,/retry is pending/);
   // Force a fresh isolate by reloading the worker. Never send real mail.
@@ -329,12 +334,12 @@ try{
     }});
   const retryPage=await get('/');
   await retryPage.text();
-  for(let i=0;i<50&&sent.length<7;i++)await new Promise(resolve=>setTimeout(resolve,25));
-  assert.equal(sent.length,7);
+  for(let i=0;i<50&&sent.length<8;i++)await new Promise(resolve=>setTimeout(resolve,25));
+  assert.equal(sent.length,8);
   assert.match((await alerts('status')).last,/Accepted/);
   await (await get('/')).text();
   await new Promise(resolve=>setTimeout(resolve,30));
-  assert.equal(sent.length,7);
+  assert.equal(sent.length,8);
   console.log('Owner alert privacy, activation, pausing, duplicate prevention and handling mail failure passed.');
   await (await mf.getD1Database('DB')).prepare('UPDATE owner_sessions SET expires=0').run();
   assert.equal((await write(doc,3)).status,404);
