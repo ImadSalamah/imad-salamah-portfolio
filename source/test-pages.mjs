@@ -31,7 +31,9 @@ try{
   const home=await (await get('/')).text();
   assert.ok(home.includes(origin+'/profile/imad-salamah-preview.jpg'));
   assert.ok(!home.includes('data-static="true"')&&!home.includes('>Dashboard</a>')&&!home.includes('accounts.google.com/gsi'));
-  assert.ok(!home.includes('degree.png')&&!home.includes('__DEGREE_ACTION__'));
+  assert.ok(!home.includes('__DEGREE_ACTION__')&&!home.includes('Request a copy of my degree'));
+  assert.match(home,/id="education"[\s\S]*?data-file="university" data-title="Bachelor’s in Computer Systems Engineering"/);
+  assert.ok(readFileSync('cloudflare-dist/certificates/university.png').equals(readFileSync('dist/certificates/university.png')));
   assert.match(home,/Palestinian Land Authority \(PLA\)<\/strong>\s*<span class="role">Computer Engineer/);
   assert.match(home,/<time datetime="2027-01">Jan 2027<\/time>/);
   assert.doesNotMatch(home,/__(?:PLA|TGM|RETAIL)_/);
@@ -230,9 +232,11 @@ try{
   const custom=structuredClone(original.content);
   const newSkill='s-0123456789abcdef';
   custom.photo=portrait;
+  custom.degree='';
   custom.skills[0].visible=false;
   custom.skills.unshift({id:newSkill,name:'New tool',icon:'network',note:'Some <b>markup</b>',use:'Example',visible:true});
   custom.certificates=[{...custom.certificates[0],id:'c-0123456789abcdef',title:'Private sample',file:certificate}];
+  assert.equal((await write({...custom,degree:'../other.jpg'},3)).status,400);
   assert.equal((await write({...custom,photo:certificate},3)).status,400);
   assert.equal((await write({...custom,photo:'a'.repeat(32)+'.jpg'},3)).status,409);
   assert.equal((await write({...custom,skills:[{...custom.skills[0],icon:'invalid'}]},3)).status,400);
@@ -241,6 +245,9 @@ try{
   assert.match(preview.headers.get('cache-control'),/no-store/);
   const draft=(await preview.json()).html;
   assert.match(draft,/data-preview="true"/);
+  assert.doesNotMatch(draft,/View degree certificate/);
+  const degreePDF=await (await call('preview',{...custom,degree:certificate,certificates:[]})).json();
+  assert.ok(degreePDF.html.includes('Open degree PDF')&&degreePDF.html.includes(certURL));
   assert.match(draft,/Some &lt;b&gt;markup&lt;\/b&gt;/);
   assert.ok(draft.includes('Private sample')&&draft.includes(certURL)&&draft.includes(photoURL));
   assert.doesNotMatch(draft,/data-skill="cypress"|>Dashboard<\/a>/);

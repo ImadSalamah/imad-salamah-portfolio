@@ -66,7 +66,7 @@ export async function update(r:Request,db:D1Database,kind:string) {
     }
     catch(e){return error(e instanceof SyntaxError?'Invalid content.':(e as Error).message);}
     if(kind==='preview'){
-      const shell=template.replaceAll('__SITE_ORIGIN__',url.origin).replace('__DEGREE_ACTION__',PUBLIC_DEGREE_LINK)
+      const shell=template.replaceAll('__SITE_ORIGIN__',url.origin)
         .replace('<!--owner-tools-->','').replace('<html lang="en">','<html lang="en" data-preview="true">');
       return Response.json({html:renderExperience(shell,new Date(),content)},{headers});
     }

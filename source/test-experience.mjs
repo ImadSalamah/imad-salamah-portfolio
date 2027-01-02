@@ -33,12 +33,13 @@ for(const page of [lastEvening,nextMorning,monthEnd,followingMonth]){
 }
 console.log('Verified experience dates, employer order and report descriptions across both Hebron midnights.');
 
-const {skills,certificates,photo,...legacy}=defaults;
+const {skills,certificates,photo,degree,...legacy}=defaults;
 const migrated=validateContent(legacy);
 assert.deepEqual(migrated.skills,skills);
 assert.deepEqual(migrated.certificates,certificates);
 assert.equal(migrated.photo,photo);
-const empty=renderExperience(template,new Date(),{...defaults,skills:[],certificates:[],photo:''});
-assert.doesNotMatch(empty,/id="skills"|href="#skills"|id="training"|href="#training"|class="portrait"|__(SKILLS|TRAINING|PORTRAIT)__/);
+assert.equal(migrated.degree,degree);
+const empty=renderExperience(template,new Date(),{...defaults,skills:[],certificates:[],photo:'',degree:''});
+assert.doesNotMatch(empty,/id="skills"|href="#skills"|id="training"|href="#training"|class="portrait"|View degree certificate|__(SKILLS|TRAINING|PORTRAIT)__/);
 assert.match(empty,/id="education"/);
 console.log('Verified existing publications and empty profile, skill and training sections.');

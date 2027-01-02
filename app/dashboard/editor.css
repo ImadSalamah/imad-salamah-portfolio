@@ -146,3 +146,9 @@
 #preview-status[data-kind=error]{max-height:6rem;overflow:auto}
 @media(max-width:1100px){.with-preview .edit-layout{grid-template-columns:13rem minmax(0,1fr)}}
 @media(max-width:610px){.editing .savebar .actions>.minor{padding-inline:.4rem}}
+.degree-entry{padding:var(--inset);margin-bottom:2rem}
+.degree-entry .media-box{padding-bottom:0;border-bottom:0}
+.degree-entry .media-current{flex-basis:8rem}
+.degree-entry .media-current img{aspect-ratio:1.41}
+.list-head{flex-wrap:wrap;gap:.6rem}
+@media(max-width:610px){.degree-entry .media-current{flex-basis:auto;width:9rem}}

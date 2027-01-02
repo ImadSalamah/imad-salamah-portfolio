@@ -16,7 +16,7 @@ export type Certificate = {
   id:string; visible:boolean; title:string; issuer:string; dates:string; hours:string; note:string; file:string;
 };
 export type Content = {
-  photo:string; skills:Skill[]; certificates:Certificate[];
+  photo:string; degree:string; skills:Skill[]; certificates:Certificate[];
   status:string; headline:string; lead:string; about:string; jobs:Job[]; projects:Project[];
 };
 export type Published = {version:number;content:Content;cvVersion:number;cvSize:number};
@@ -29,7 +29,7 @@ export const isProjectKey = (s:string) => /^(clinic|retail|nursery|p-[a-f0-9]{16
 const job = {visible:true,after:'',end:'',lastDay:'',description:''};
 const project = {visible:true,result:'',outcome:'',live:'',liveLabel:'',code:''};
 export const defaults:Content = {
-  photo:'original', skills:defaultSkills,
+  photo:'original', degree:'university', skills:defaultSkills,
   certificates:[
     {id:'asal-qa',title:'QA Engineering Training',issuer:'ASAL Technologies',dates:'Nov – Dec 2025',hours:'315 hours',note:'Practical training in manual testing, browser automation and API testing.',file:'asal-qa',visible:true},
     {id:'front-end',title:'Front-End Web Development',issuer:'Arab American University',dates:'Oct 2023',hours:'',note:'Responsive layouts with HTML5, CSS3, Bootstrap and JavaScript (ES6).',file:'front-end',visible:true},
@@ -109,7 +109,7 @@ function visible(input:unknown) {
 export const isSkillKey=(id:string)=>Object.hasOwn(skillNames,id)||/^s-[a-f0-9]{16}$/.test(id);
 export const uploaded=(id:string)=>/^[0-9a-f]{32}\.(?:webp|png|jpg|pdf)$/.test(id);
 export function filesOf(content:Content,visibleOnly=false){
-  return [...new Set([content.photo,...content.certificates.filter(c=>!visibleOnly||c.visible).map(c=>c.file)].filter(uploaded))];
+  return [...new Set([content.photo,content.degree,...content.certificates.filter(c=>!visibleOnly||c.visible).map(c=>c.file)].filter(uploaded))];
 }
 export function filePath(id:string){
   return uploaded(id)?'/media/'+id:id==='original'?'profile/imad-salamah.jpg':'certificates/'+id+'.png';
@@ -177,6 +177,8 @@ export function validateContent(value:unknown):Content {
       file:fileRef(c.file),visible:visible(c.visible)};
   });
   const photo=raw.photo===undefined?defaults.photo:fileRef(raw.photo,true);
-  return {photo,skills,certificates,status,headline:field(raw.headline,'headline',64,true),lead:field(raw.lead,'intro',300,true),
+  const degree=raw.degree===undefined?defaults.degree:field(raw.degree,'degree file',42);
+  if(degree&&degree!=='university'&&!uploaded(degree))invalid('Choose a valid university certificate.');
+  return {photo,degree,skills,certificates,status,headline:field(raw.headline,'headline',64,true),lead:field(raw.lead,'intro',300,true),
     about:field(raw.about,'About me',2400,true),jobs,projects};
 }

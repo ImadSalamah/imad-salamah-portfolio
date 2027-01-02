@@ -25,7 +25,7 @@ On Cloudflare, sign in and choose **Edit portfolio**. The editor works with the 
 - **Experience** lets you add, reorder, hide, remove and edit roles. An upcoming role switches to Present the month after its start month. Choose Current on your first day to show it earlier. An ending role stays current through the specified last day in Palestine, or the end of the month if no day is entered.
 - **Projects** manages the gallery, case studies, HTTPS links, artwork and order. Editing or moving a project preserves its existing link. Hide an item to retain it privately. Removed projects keep aggregate historical opens.
 - **Skills** manages up to 36 keys. Choose a name, icon, area of use and example. Renaming and reordering keep the same click history.
-- **Certificates** manages up to 40 training entries. Each can include a title, issuer, dates, duration, notes and a scan or PDF up to 5 MB. Use the visibility switch to hide an entry and the move buttons to change its position. Empty sections disappear.
+- **Certificates** also controls the university scan under Education. Remove the scan to hide its link, upload a replacement, or choose **Use original**. The training section supports up to 40 entries. Each can include a title, issuer, dates, duration, notes and a scan or PDF up to 5 MB. Use the visibility switch to hide an entry and the move buttons to change its position. Empty sections disappear.
 - **Publish changes** publishes the entire draft together. Unsaved text stays in the current tab. The server stages new files privately for preview and cleans up unlinked uploads after 48 hours on the next upload. **Discard** reverts the draft. An outdated tab cannot overwrite a newer publication.
 - **CV** accepts a public PDF up to 5 MB. **Preview PDF** opens the local selection. **Publish PDF** replaces both public links after confirmation and works independently of other draft edits.
 - **Version history** saves the previous public state with each publication, starting with the first change after this feature was deployed. Preview a version and its CV before choosing **Restore**. Restoring immediately republishes that content, including the photo, certificates and CV, and saves the version it replaces. This history excludes messages, analytics and notification settings. Dates in the portfolio still reflect the current day in Palestine.
@@ -36,7 +36,7 @@ For code updates, edit [app/portfolio.html](app/portfolio.html) or [app/content.
 
 - The opening keypad stays still. Scrolling rotates the individual project keys. Reduced motion switches to a list.
 - Each project summary has a direct link. A skill key shows an example of how I used that tool.
-- The profile, experience timeline, university degree and course certificates follow the project gallery. The public export offers the degree by email.
+- The profile, experience timeline, university degree and course certificates follow the project gallery. Selecting **View degree certificate** loads the scan in the same viewer as training certificates.
 - The theme switch stores a color preference in the browser.
 
 ## Private dashboard

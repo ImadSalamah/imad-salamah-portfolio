@@ -57,7 +57,7 @@ async function route(r:Request,env:Cloudflare.Env,ctx:ExecutionContext){
   const state=env.DB?await published(env.DB):undefined;
   if(config&&r.method==='GET')ctx.waitUntil(retryOnce(env,url).catch(()=>{}));
   const shell=template.replaceAll('__SITE_ORIGIN__',url.origin)
-    .replace('__DEGREE_ACTION__',PUBLIC_DEGREE_LINK).replace('<!--owner-tools-->',ownerLink);
+    .replace('<!--owner-tools-->',ownerLink);
   let html=renderExperience(shell,new Date(),state?.content);
   if(state?.cvVersion)html=html.replaceAll('href="profile/Imad_Salamah_CV.pdf"', 'href="profile/Imad_Salamah_CV.pdf?v='+state.cvVersion+'"');
   if(!env.DB)html=html.replace('<html lang="en">','<html lang="en" data-static="true">');

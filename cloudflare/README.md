@@ -37,4 +37,4 @@ Use the normal private path without any query string for subsequent sign-ins. Th
 
 Run `npm ci`, `npm test`, `npm run test:pages` and `npx tsc -p cloudflare/tsconfig.json`. The Pages suite runs locally with a temporary D1 database. It tests first-use approval, ownership checks, expiration, throttling, session revocation, the contact inbox, aggregate counters, private previews, media visibility, version restoration and mail delivery handling. Confirm the public page on the production domain, then open the private path to verify the sign-in form.
 
-The [Pages Worker](worker.ts) serves the root, authenticated dashboard and API endpoints. The [build script](../source/build-pages.mjs) copies the public assets and compiles the Worker. Keep certificates outside the public assets, local state and credentials out of the published directory.
+The [Pages Worker](worker.ts) serves the root, authenticated dashboard and API endpoints. The [build script](../source/build-pages.mjs) copies the public assets and compiles the Worker. Only approved public certificates belong in the build. Keep private files, local state and credentials out of the published directory.

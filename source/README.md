@@ -11,7 +11,7 @@ The application uses the Sites Vinext starter, its authenticated hosting boundar
 3. Use the generated `app`, `public`, `db` and `drizzle` directories in the Sites starter. Remove its sample root page if present. Retain the starter’s project identity, authentication integration and Worker configuration. Use the included migrations once on a fresh database. Existing databases keep their migration history.
 4. Check the owner-only access policy and deploy through Sites. Verify the footer link is visible to the intended owner, a guest cannot read the inbox, and the chart and inbox respond to date filters.
 
-The authentication adapter relies on the hosting service supplying verified identity headers. A direct internet-facing server needs its own verified identity integration. Never trust headers supplied directly by a browser. Keep the configured build directory, credentials, message data and private university scan out of the repository.
+The authentication adapter relies on the hosting service supplying verified identity headers. A direct internet-facing server needs its own verified identity integration. Never trust headers supplied directly by a browser. Keep the configured build directory, credentials, message data and unapproved scans out of the repository.
 
 ## Data
 

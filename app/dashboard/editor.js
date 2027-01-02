@@ -164,7 +164,13 @@
       section.querySelector('details[open] input[type=text]').focus();
     });
     add.disabled=items.length>=({jobs:40,projects:24,skills:36,certificates:40})[key];
-    head.append(node('h2','',({jobs:'Experience',projects:'Projects',skills:'Skills',certificates:'Certificates'})[key]),add);
+    if(key==='certificates'){
+      const card=node('div','panel degree-entry');
+      card.append(node('h2','','University degree'),node('p','hint','Arab American University · Shown under Education'),
+        fileField(draft,false,true));
+      section.append(card);
+    }
+    head.append(node('h2','',({jobs:'Experience',projects:'Projects',skills:'Skills',certificates:'Training'})[key]),add);
     section.append(head,node('p','hint','Shown in the order below. Turn off visibility to keep an item for later.'));
     if(!items.length)section.append(node('div','panel no-items','This section is hidden until you add a '+name+'.'));
     items.forEach((item,i)=>{
@@ -323,12 +329,13 @@
     } catch(e){message(uploadNotice,e.message,'error');}
     finally {lock(false);}
   };
-  function fileField(item,photo){
-    const key=photo?'photo':'file';
+  function fileField(item,photo,degree=false){
+    const key=photo?'photo':degree?'degree':'file';
+    const original=photo?'original':degree?'university':['asal-qa','front-end','javascript'].includes(item.id)?item.id:'';
     const box=node('div','media-box');
     const display=node('div','media-current');
     const controls=node('div','media-controls');
-    const chooser=node('label','field',photo?'Profile photo':'Certificate file');
+    const chooser=node('label','field',photo?'Profile photo':degree?'University certificate':'Certificate file');
     const input=node('input');
     const imageTypes=['image/jpeg','image/png','image/webp'];
     const allowed=photo?imageTypes:[...imageTypes,'application/pdf'];
@@ -338,20 +345,21 @@
     function updated(){
       refresh();changed();
       if(photo)focusDraft('about');
+      if(degree)focusDraft('education');
     }
-    const clear=button(photo?'Remove photo':'Remove file','minor',()=>{item[key]='';input.value='';updated();});
-    const revert=button('Use original','minor',()=>{item[key]=photo?'original':item.id;input.value='';updated();});
+    const clear=button(photo?'Remove photo':degree?'Remove degree file':'Remove file','minor',()=>{item[key]='';input.value='';updated();});
+    const revert=button('Use original','minor',()=>{item[key]=original;input.value='';updated();});
     function refresh(){
       const id=item[key];
       clear.hidden=!id;
-      revert.hidden=photo?id==='original':!['asal-qa','front-end','javascript'].includes(item.id)||id===item.id;
+      revert.hidden=!original||id===original;
       display.replaceChildren();message(status,'');
       if(!id){display.textContent=photo?'No photo':'No file';return;}
       const url=id==='original'?'/profile/imad-salamah.jpg':id.includes('.')?'/media/'+id:'/certificates/'+id+'.png';
       const link=node('a');
       link.href=url;link.target='_blank';link.rel='noopener';link.setAttribute('aria-label',photo?'View photo':'View file');
       if(url.endsWith('.pdf'))link.textContent='View PDF ↗';
-      else {const img=node('img',photo?'headshot':'scan');img.src=url;img.alt=photo?'Profile photo':'Certificate';link.append(img);}
+      else {const img=node('img',photo?'headshot':'scan');img.src=url;img.alt=photo?'Profile photo':degree?'University degree':'Certificate';link.append(img);}
       display.append(link);
     }
     input.onchange=async()=>{
@@ -453,7 +461,7 @@
   function openPreview(id=0){
     previewFocus=document.activeElement;
     clearTimeout(timer);historyId=id;
-    if(id)section='top';else if(view!=='profile')section=anchors[view]||'top';
+    if(id)section='top';else if(!['profile','certificates'].includes(view))section=anchors[view]||'top';
     viewer.hidden=false;
     document.body.classList.add('with-preview');
     $('#preview-title').textContent=id?'Version #'+id:'Live preview';
@@ -481,6 +489,7 @@
     if(next!==section){section=next;jumpPending=true;}
   }
   fields.addEventListener('input',e=>{
+    if(view==='certificates')focusDraft(e.target.closest('.degree-entry')?'education':'training');
     if(view==='profile')focusDraft(e.target.name==='about'||e.target.type==='file'?'about':'top');
   });
 

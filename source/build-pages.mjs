@@ -13,12 +13,12 @@ for(const name of ['certificates','fonts','keys','licences','motion','profile','
   cpSync('dist/'+name,resolve(out,name),{recursive:true});
 }
 for(const name of readdirSync(out,{recursive:true})) {
+  // Only the owner's approved university certificate belongs in the public build.
+  if(name==='certificates/university.png')continue;
   if(/(university|degree|diploma|UN Cer|\.env|\.sqlite|\.ts$|^qa-)/i.test(name))
     throw new Error('Unexpected content in public assets: '+name);
 }
 const text=path=>readFileSync(path,'utf8');
-const requestLink=text('app/route.ts').match(/^const requestCopy = '([^']+)';/m)?.[1];
-if (!requestLink) throw new Error('Missing public degree contact link');
 const schema=['0000_redundant_maestro','0001_portfolio_activity'].map(name=>
   text('drizzle/'+name+'.sql').trim().replace(/^CREATE TABLE /,'CREATE TABLE IF NOT EXISTS '));
 const options={
@@ -26,7 +26,7 @@ const options={
   bundle:true, format:'esm', target:'es2022', platform:'neutral',
   conditions:['workerd','worker','browser'],external:['cloudflare:workers'],
   minify:true,legalComments:'none',alias:{'@':resolve('.')},
-  define:{PUBLIC_DEGREE_LINK:JSON.stringify(requestLink),BASE_TABLES:JSON.stringify(schema)},
+  define:{BASE_TABLES:JSON.stringify(schema)},
   plugins:[{name:'private-templates',setup(builder){
     builder.onResolve({filter:/\?raw$/},item=>({path:resolve(item.resolveDir,item.path.slice(0,-4)),namespace:'source-text'}));
     builder.onLoad({filter:/.*/,namespace:'source-text'},item=>({contents:text(item.path),loader:'text'}));

@@ -1,4 +1,3 @@
-declare const PUBLIC_DEGREE_LINK:string;
 declare const BASE_TABLES:string[];
 declare namespace Cloudflare {
   interface Env {

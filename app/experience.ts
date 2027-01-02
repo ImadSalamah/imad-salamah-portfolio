@@ -75,17 +75,20 @@ function keypad(items:Skill[]) {
     </div><div class="skill-note" id="skill-note" aria-live="polite" aria-atomic="true">
     <h3>${esc(first.name)} <span>${esc(first.use)}</span></h3><p dir="auto">${esc(first.note)}</p></div>`;
 }
+function openCertificate(file:string,title:string,degree=false) {
+  if(!file)return '';
+  const pdf=file.endsWith('.pdf');
+  const label=degree?(pdf?'Open degree PDF':'View degree certificate'):(pdf?'Open certificate PDF':'View certificate');
+  const inner=`<svg aria-hidden="true"><use href="#award"/></svg>${label}`;
+  const attrs=`class="credential" aria-label="${label} for ${esc(title)}"`;
+  return pdf?`<a ${attrs} href="${filePath(file)}" target="_blank" rel="noopener">${inner}</a>`:
+    `<button type="button" ${attrs} data-dialog="certificate" data-file="${file}" data-title="${esc(title)}">${inner}</button>`;
+}
 function credential(c:Certificate) {
   const title=esc(c.title);
-  const pdf=c.file.endsWith('.pdf');
-  const label=pdf?'Open certificate PDF':'View certificate';
-  const inner=`<svg aria-hidden="true"><use href="#award"/></svg>${label}`;
-  const attrs=`class="credential" aria-label="${label} for ${title}"`;
-  const open=pdf?`<a ${attrs} href="${filePath(c.file)}" target="_blank" rel="noopener">${inner}</a>`:
-    `<button type="button" ${attrs} data-dialog="certificate" data-file="${c.file}" data-title="${title}">${inner}</button>`;
   return `<li><div class="course-line"><h3 dir="auto">${title}</h3><span class="course-date">${esc(c.dates)}</span></div>
     <p dir="auto">${esc(c.issuer)}${c.hours?' <span>'+esc(c.hours)+'</span>':''}</p>
-    ${c.note?'<p class="course-note" dir="auto">'+esc(c.note)+'</p>':''}${c.file?open:''}</li>`;
+    ${c.note?'<p class="course-note" dir="auto">'+esc(c.note)+'</p>':''}${openCertificate(c.file,c.title)}</li>`;
 }
 export function renderExperience(html:string,now=new Date(),content:Content=defaults) {
   const today=localDate.format(now);
@@ -102,6 +105,7 @@ export function renderExperience(html:string,now=new Date(),content:Content=defa
   }
   const first=jobs.findIndex(job=>job.description||(finished(job,today)&&job.after));
   const slots:Record<string,string>={
+    DEGREE_ACTION:openCertificate(content.degree,'Bachelor’s in Computer Systems Engineering',true),
     PORTRAIT:content.photo?`<figure class="portrait"><img src="${filePath(content.photo)}" alt="Imad Salamah" width="1254" height="1254" decoding="async" loading="lazy"></figure>`:'',
     SKILLS:keypad(skills), TRAINING:certificates.map(credential).join(''),
     HEADLINE:esc(content.headline), LEAD:esc(content.lead), ABOUT:paras(aboutText(content,now)),
@@ -111,5 +115,5 @@ export function renderExperience(html:string,now=new Date(),content:Content=defa
     TABS:'<nav aria-label="Select a project" class="selector">'+projects.map((p,i)=>'<a href="#'+p.id+'"'+(i===0?' aria-current="true"':'')+'>'+esc(p.label)+'</a>').join('')+'</nav>',
     CARDS:projects.map(card).join(''), CASES:projects.map(caseStudy).join('\n')
   };
-  return html.replace(/__(HEADLINE|LEAD|ABOUT|STATUS|JOBS|TABS|CARDS|CASES|SKILLS|TRAINING|PORTRAIT)__/g,(_,key)=>slots[key]);
+  return html.replace(/__(HEADLINE|LEAD|ABOUT|STATUS|JOBS|TABS|CARDS|CASES|SKILLS|TRAINING|PORTRAIT|DEGREE_ACTION)__/g,(_,key)=>slots[key]);
 }
